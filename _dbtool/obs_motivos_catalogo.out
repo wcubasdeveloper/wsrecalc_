@@ -1,0 +1,60 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT * FROM SICM_KM_OBSERVACION_MOTIVO
+==========================================================================================
+ID_MOTIVO | NOM_MOTIVO | ESTADO | DES_MOTIVO
+------------------------------------------------------------------------------------------
+1 | Se rechaza la observación al verificarse que el desvío ejecutado se encuentra fuera del área de influencia, conforme la definición contenida en el literal a), artículo 3 del lineamiento operativo. | 1 | <null>
+2 | Se rechaza la observación por incumplimiento del artículo 10 del lineamiento operativo, concordante con el numeral 3.2 del artículo 3 del D.U. 006-2026. | 1 | <null>
+3 | Otros | 1 | <null>
+(3 filas)
+
+==========================================================================================
+SELECT sko.ID_MOTIVO_RECHAZO, skom.NOM_MOTIVO, COUNT(*) FROM SICM_KM_OBSERVACION sko
+LEFT JOIN SICM_KM_OBSERVACION_MOTIVO skom ON skom.ID_MOTIVO = sko.ID_MOTIVO_RECHAZO
+GROUP BY sko.ID_MOTIVO_RECHAZO,...
+==========================================================================================
+ID_MOTIVO_RECHAZO | NOM_MOTIVO | COUNT(*)
+------------------------------------------------------------------------------------------
+3 | Otros | 21
+<null> | <null> | 5986
+1 | Se rechaza la observación al verificarse que el desvío ejecutado se encuentra fuera del área de influencia, conforme la definición contenida en el literal a), artículo 3 del lineamiento operativo. | 1
+(3 filas)
+
+==========================================================================================
+SELECT COUNT(*) FROM SICM_KM_OBSERVACION WHERE FLAG_ESTADO='PENDIENTE' AND ID_MOTIVO_RECHAZO IS NULL AND CARGO_VIAJE_OBSERVADO=1 AND AREA_RESPONSABLE='DO'
+==========================================================================================
+COUNT(*)
+------------------------------------------------------------------------------------------
+2912
+(1 filas)
+
+==========================================================================================
+SELECT sko.ID_OBSERVACION, COUNT(sktc.ID_TRAZA_CORREGIDA) PUNTOS_CSV
+FROM SICM_KM_OBSERVACION sko
+LEFT JOIN SICM_KM_TRAZA_CORREGIDA sktc ON sktc.ID_OBSERVACION = sko.ID_OBSERVACION
+WHERE sko.FLAG_ESTA...
+==========================================================================================
+ID_OBSERVACION | PUNTOS_CSV
+------------------------------------------------------------------------------------------
+37021 | 4
+17107 | 11
+37926 | 15
+7263 | 19
+37895 | 20
+26422 | 53
+24101 | 71
+25426 | 73
+6247 | 77
+27784 | 112
+(10 filas)
+
+==========================================================================================
+SELECT column_name, data_type FROM USER_TAB_COLUMNS WHERE table_name='SICM_KM_SERVICIO_RECALC' AND (column_name LIKE '%ADICIONAL%' OR column_name = 'FLAG_ESTADO')
+==========================================================================================
+COLUMN_NAME | DATA_TYPE
+------------------------------------------------------------------------------------------
+FLAG_ESTADO | VARCHAR2
+KM_ADICIONAL_APROBADO | NUMBER
+(2 filas)
+

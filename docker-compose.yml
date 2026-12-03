@@ -1,0 +1,51 @@
+services:
+  dotnet-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mi-dotnet-app
+    ports:
+      - "8001:8001" 
+    environment:
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Development}
+      - ConnectionStrings__Redis=redis:6379
+      - ConnectionStrings__Oracle=Data Source=(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=${ORACLE_HOST})(PORT=${ORACLE_PORT}))(CONNECT_DATA=(SID=${ORACLE_SID})));User Id=${ORACLE_USER};Password=${ORACLE_PASSWORD};Pooling=true;Min Pool Size=1;Max Pool Size=50
+      - SSL__Enabled=false
+      - SSL__HttpPort=8001
+      - Batch__MaxBatchSize=${MAXBATCHSIZE:-1000}
+      - Batch__MaxFlushInterval=${MAXFLUSHINTERVAL:-00:04:00.000}
+      - SSL__HttpPort=${PORT_APPLICATION:-8001}
+      
+      #- SSL__CertificatePath=/app/certs/cert_atu2025.pfx
+      #- SSL__CertificatePassword=__CERT_PASSWORD__
+    depends_on:
+      - redis
+    networks:
+      - app-network
+    volumes:
+      - /opt/ws-gps/logs:/opt/ws-gps/logs
+    restart: unless-stopped
+    
+  redis:
+    image: redis:7.2-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - app-network
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+
+networks:
+  app-network:
+    driver: bridge
+  appnet:
+    external: true
+    
+    
+    

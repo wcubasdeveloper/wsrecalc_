@@ -1,0 +1,31 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT COUNT(*) PENDIENTES_QUE_QUEDAN FROM SICM_KM_OBSERVACION sko
+INNER JOIN SICM_KM_SERVICIO_RECALC sksr ON SKO.ID_SERVICIO = SKSR.ID_SERVICIO
+    AND sksr.FECHA_SERVICIO <= TO_DATE('02/07/2026', 'D...
+==========================================================================================
+PENDIENTES_QUE_QUEDAN
+------------------------------------------------------------------------------------------
+0
+(1 filas)
+
+==========================================================================================
+SELECT COUNT(*) TOTAL_APROBADAS, ROUND(SUM(KM_AJUSTADO),2) KM_TOTAL_APROBADO
+FROM SICM_KM_OBSERVACION
+WHERE COMENTARIO_RESOLUCION_DO LIKE '%SALTO_DISTANCIA, VELOCIDAD_CERO) sobre CSV cargada.%'
+==========================================================================================
+TOTAL_APROBADAS | KM_TOTAL_APROBADO
+------------------------------------------------------------------------------------------
+2111 | 24904.29
+(1 filas)
+
+==========================================================================================
+SELECT COUNT(*) TOTAL_RECHAZADAS FROM SICM_KM_OBSERVACION sko
+INNER JOIN SICM_KM_SERVICIO_RECALC sksr ON SKO.ID_SERVICIO = SKSR.ID_SERVICIO
+    AND sksr.FECHA_SERVICIO <= TO_DATE('02/07/2026', 'DD/MM/...
+==========================================================================================
+TOTAL_RECHAZADAS
+------------------------------------------------------------------------------------------
+244
+(1 filas)
+

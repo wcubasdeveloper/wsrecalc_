@@ -1,0 +1,13 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT COUNT(*) FROM SICM_KM_OBSERVACION sko
+INNER JOIN SICM_KM_SERVICIO_RECALC sksr
+    ON SKO.ID_SERVICIO = SKSR.ID_SERVICIO
+    AND sksr.FECHA_SERVICIO <= TO_DATE('02/07/2026', 'DD/MM/YYYY')
+WHERE ...
+==========================================================================================
+COUNT(*)
+------------------------------------------------------------------------------------------
+2359
+(1 filas)
+

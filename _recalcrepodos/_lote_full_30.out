@@ -1,0 +1,51 @@
+== RECALC-REPODOS env=PROD (172.18.0.156/ORCL) modo=lote ==
+Conectado (solo lectura de padron/geometria/periodo1 + escritura SOLO en SICM_REPO2_*).
+Empresas a procesar: 33 (carpeta base: D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS).
+
+=== 003-20609184834 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 004-20101285449 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 006-20195876496 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 012-20610055631 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 014-20504326617 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 019-20605514708 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 022-20109842380 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 025-20137007534 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 026-20379038761 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 029-20139392923 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 032-20303118251 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 035-20505103441 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 036-20138179363 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 038-20155274477 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 039-20164563066 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 040-20492943011 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 041-20503370574 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 042-20101024483 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 044-20144539975 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 047-20604667616 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 050-20148044989 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 051-20138144578 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 052-20145380546 (3 archivo(s)) ===
+  Formato minimo OK en todos los archivos. Procesando...
+  -- Chama_14_06_2026-02_07_2026_1090_56_Unidades-Seleccionadas.csv --

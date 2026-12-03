@@ -1,0 +1,189 @@
+== RECALC-REPODOS env=PROD (172.18.0.156/ORCL) modo=lote ==
+Conectado (solo lectura de padron/geometria/periodo1 + escritura SOLO en SICM_REPO2_*).
+Empresas a procesar: 1 (carpeta base: D:\SUBSIDIO_DU006\LOTE_019_LIMPIO).
+
+=== 019-20605514708 (20 archivo(s)) ===
+  Procesando archivo(s) valido(s)...
+  -- empresa_29_tracking_atu_2026-06-13.csv --
+CSV ya parseado (validacion previa): 92833 filas de datos (archivo: empresa_29_tracking_atu_2026-06-13.csv).
+Filas validas para calculo: 0 / 92833.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=311.
+
+== FIN CARGA 311 == filasCSV:92833 procesadas:0 fueraRango:0 rucAjeno:92833 rechazoTecnico:92833 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 92833 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-14.csv --
+CSV ya parseado (validacion previa): 33120 filas de datos (archivo: empresa_29_tracking_atu_2026-06-14.csv).
+Filas validas para calculo: 0 / 33120.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=312.
+
+== FIN CARGA 312 == filasCSV:33120 procesadas:0 fueraRango:0 rucAjeno:33120 rechazoTecnico:33120 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 33120 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-15.csv --
+CSV ya parseado (validacion previa): 99798 filas de datos (archivo: empresa_29_tracking_atu_2026-06-15.csv).
+Filas validas para calculo: 0 / 99798.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=313.
+
+== FIN CARGA 313 == filasCSV:99798 procesadas:0 fueraRango:0 rucAjeno:99798 rechazoTecnico:99798 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 99798 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-16.csv --
+CSV ya parseado (validacion previa): 113244 filas de datos (archivo: empresa_29_tracking_atu_2026-06-16.csv).
+Filas validas para calculo: 0 / 113244.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=314.
+
+== FIN CARGA 314 == filasCSV:113244 procesadas:0 fueraRango:0 rucAjeno:113244 rechazoTecnico:113244 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 113244 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-17.csv --
+CSV ya parseado (validacion previa): 111005 filas de datos (archivo: empresa_29_tracking_atu_2026-06-17.csv).
+Filas validas para calculo: 0 / 111005.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=315.
+
+== FIN CARGA 315 == filasCSV:111005 procesadas:0 fueraRango:0 rucAjeno:111005 rechazoTecnico:111005 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 111005 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-18.csv --
+CSV ya parseado (validacion previa): 106749 filas de datos (archivo: empresa_29_tracking_atu_2026-06-18.csv).
+Filas validas para calculo: 0 / 106749.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=316.
+
+== FIN CARGA 316 == filasCSV:106749 procesadas:0 fueraRango:0 rucAjeno:106749 rechazoTecnico:106749 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 106749 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-19.csv --
+CSV ya parseado (validacion previa): 105738 filas de datos (archivo: empresa_29_tracking_atu_2026-06-19.csv).
+Filas validas para calculo: 0 / 105738.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=317.
+
+== FIN CARGA 317 == filasCSV:105738 procesadas:0 fueraRango:0 rucAjeno:105738 rechazoTecnico:105738 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 105738 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-20.csv --
+CSV ya parseado (validacion previa): 96635 filas de datos (archivo: empresa_29_tracking_atu_2026-06-20.csv).
+Filas validas para calculo: 0 / 96635.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=318.
+
+== FIN CARGA 318 == filasCSV:96635 procesadas:0 fueraRango:0 rucAjeno:96635 rechazoTecnico:96635 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 96635 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-21.csv --
+CSV ya parseado (validacion previa): 28160 filas de datos (archivo: empresa_29_tracking_atu_2026-06-21.csv).
+Filas validas para calculo: 0 / 28160.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=319.
+
+== FIN CARGA 319 == filasCSV:28160 procesadas:0 fueraRango:0 rucAjeno:28160 rechazoTecnico:28160 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 28160 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-22.csv --
+CSV ya parseado (validacion previa): 104125 filas de datos (archivo: empresa_29_tracking_atu_2026-06-22.csv).
+Filas validas para calculo: 0 / 104125.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=320.
+
+== FIN CARGA 320 == filasCSV:104125 procesadas:0 fueraRango:0 rucAjeno:104125 rechazoTecnico:104125 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 104125 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-23.csv --
+CSV ya parseado (validacion previa): 129117 filas de datos (archivo: empresa_29_tracking_atu_2026-06-23.csv).
+Filas validas para calculo: 0 / 129117.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=321.
+
+== FIN CARGA 321 == filasCSV:129117 procesadas:0 fueraRango:0 rucAjeno:129117 rechazoTecnico:129117 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 129117 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-24.csv --
+CSV ya parseado (validacion previa): 116143 filas de datos (archivo: empresa_29_tracking_atu_2026-06-24.csv).
+Filas validas para calculo: 0 / 116143.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=322.
+
+== FIN CARGA 322 == filasCSV:116143 procesadas:0 fueraRango:0 rucAjeno:116143 rechazoTecnico:116143 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 116143 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-25.csv --
+CSV ya parseado (validacion previa): 122885 filas de datos (archivo: empresa_29_tracking_atu_2026-06-25.csv).
+Filas validas para calculo: 0 / 122885.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=323.
+
+== FIN CARGA 323 == filasCSV:122885 procesadas:0 fueraRango:0 rucAjeno:122885 rechazoTecnico:122885 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 122885 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-26.csv --
+CSV ya parseado (validacion previa): 57816 filas de datos (archivo: empresa_29_tracking_atu_2026-06-26.csv).
+Filas validas para calculo: 0 / 57816.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=324.
+
+== FIN CARGA 324 == filasCSV:57816 procesadas:0 fueraRango:0 rucAjeno:57816 rechazoTecnico:57816 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 57816 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-27.csv --
+CSV ya parseado (validacion previa): 93333 filas de datos (archivo: empresa_29_tracking_atu_2026-06-27.csv).
+Filas validas para calculo: 0 / 93333.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=325.
+
+== FIN CARGA 325 == filasCSV:93333 procesadas:0 fueraRango:0 rucAjeno:93333 rechazoTecnico:93333 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 93333 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-28.csv --
+CSV ya parseado (validacion previa): 52771 filas de datos (archivo: empresa_29_tracking_atu_2026-06-28.csv).
+Filas validas para calculo: 0 / 52771.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=326.
+
+== FIN CARGA 326 == filasCSV:52771 procesadas:0 fueraRango:0 rucAjeno:52771 rechazoTecnico:52771 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 52771 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-29.csv --
+CSV ya parseado (validacion previa): 62128 filas de datos (archivo: empresa_29_tracking_atu_2026-06-29.csv).
+Filas validas para calculo: 0 / 62128.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=327.
+
+== FIN CARGA 327 == filasCSV:62128 procesadas:0 fueraRango:0 rucAjeno:62128 rechazoTecnico:62128 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 62128 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-06-30.csv --
+CSV ya parseado (validacion previa): 106033 filas de datos (archivo: empresa_29_tracking_atu_2026-06-30.csv).
+Filas validas para calculo: 0 / 106033.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=328.
+
+== FIN CARGA 328 == filasCSV:106033 procesadas:0 fueraRango:0 rucAjeno:106033 rechazoTecnico:106033 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 106033 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-07-01.csv --
+CSV ya parseado (validacion previa): 116959 filas de datos (archivo: empresa_29_tracking_atu_2026-07-01.csv).
+Filas validas para calculo: 0 / 116959.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=329.
+
+== FIN CARGA 329 == filasCSV:116959 procesadas:0 fueraRango:0 rucAjeno:116959 rechazoTecnico:116959 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 116959 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- empresa_29_tracking_atu_2026-07-02.csv --
+CSV ya parseado (validacion previa): 117389 filas de datos (archivo: empresa_29_tracking_atu_2026-07-02.csv).
+Filas validas para calculo: 0 / 117389.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=330.
+
+== FIN CARGA 330 == filasCSV:117389 procesadas:0 fueraRango:0 rucAjeno:117389 rechazoTecnico:117389 servicios:0 kmCalculado:0.00 autoAprobados:0 pendientes:0 noAplica:0 (excedeTope:0/0.00km fueraVentana:0/0.00km)
+  AVISO: 117389 filas traian un RUC distinto al solicitante (20605514708) -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  resumen.md escrito en D:\SUBSIDIO_DU006\LOTE_019_LIMPIO\019-20605514708
+
+== FIN LOTE == empresas:1 favorables:1 noFavorables:0

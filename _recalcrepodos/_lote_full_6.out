@@ -1,0 +1,41 @@
+== RECALC-REPODOS env=PROD (172.18.0.156/ORCL) modo=lote ==
+Conectado (solo lectura de padron/geometria/periodo1 + escritura SOLO en SICM_REPO2_*).
+Empresas a procesar: 33 (carpeta base: D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS).
+
+=== 003-20609184834 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 004-20101285449 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 006-20195876496 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 012-20610055631 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 014-20504326617 (8 archivo(s)) ===
+  Formato minimo OK en todos los archivos. Procesando...
+  -- Lima Sur_01_07_2026_1275_62_Unidades-Seleccionadas.csv --
+CSV leido: 280061 filas de datos (archivo: Lima Sur_01_07_2026_1275_62_Unidades-Seleccionadas.csv, hash=1b3bacfccdc2...).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 61 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 280061 / 280061.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 31298 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 1942 puntos.
+  AVISO: placa ABP807 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 57 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 943 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=67.
+
+== FIN CARGA 67 == filasCSV:280061 procesadas:280061 fueraRango:0 rucAjeno:0 rechazoTecnico:0 servicios:238 kmCalculado:9530.75 autoAprobados:0 pendientes:0 noAplica:238 (excedeTope:4/159.67km fueraVentana:234/9371.08km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- Lima Sur_02_07_2026_1275_62_Unidades-Seleccionadas.csv --
+CSV leido: 272021 filas de datos (archivo: Lima Sur_02_07_2026_1275_62_Unidades-Seleccionadas.csv, hash=00edcf608251...).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 61 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 272021 / 272021.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 31298 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 1942 puntos.
+  AVISO: placa ABP807 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 58 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 960 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=68.
+
+== FIN CARGA 68 == filasCSV:272021 procesadas:272021 fueraRango:0 rucAjeno:0 rechazoTecnico:0 servicios:234 kmCalculado:9384.63 autoAprobados:0 pendientes:0 noAplica:234 (excedeTope:4/159.57km fueraVentana:230/9225.05km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- Lima Sur_03_06_2026-02_07_2026_1275_62_Unidades-Seleccionadas.csv --

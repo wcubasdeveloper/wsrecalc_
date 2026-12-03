@@ -1,0 +1,92 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+EXPLAIN PLAN FOR
+SELECT COUNT(*), COUNT(DISTINCT PLACA), COUNT(DISTINCT RUC_EMPRESA), ROUND(SUM(KM_COMERCIALES_APROBADO),2)
+FROM V_SICM_KM_SERVICIO_RECALC
+WHERE FECHA_SERVICIO BETWEEN DATE '2026-06-03...
+==========================================================================================
+OK (ExecuteNonQuery, filas afectadas: -1)
+
+==========================================================================================
+SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY)
+==========================================================================================
+PLAN_TABLE_OUTPUT
+------------------------------------------------------------------------------------------
+Plan hash value: 1133552074
+ 
+------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                | Name                    | Rows  | Bytes | Cost (%CPU)| Time     | Inst   |IN-OUT|
+------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                         |                         |     1 |   229 |   163   (0)| 00:00:01 |        |      |
+|   1 |  SORT GROUP BY                           |                         |     1 |   229 |            |          |        |      |
+|*  2 |   HASH JOIN OUTER                        |                         |     1 |   229 |   163   (0)| 00:00:01 |        |      |
+|   3 |    NESTED LOOPS                          |                         |     1 |   216 |    95   (0)| 00:00:01 |        |      |
+|   4 |     NESTED LOOPS                         |                         |     1 |   202 |    94   (0)| 00:00:01 |        |      |
+|*  5 |      HASH JOIN                           |                         |     1 |   176 |    92   (0)| 00:00:01 |        |      |
+|*  6 |       TABLE ACCESS BY INDEX ROWID BATCHED| SICM_KM_SERVICIO_RECALC |     1 |   126 |     1   (0)| 00:00:01 |        |      |
+|*  7 |        INDEX RANGE SCAN                  | IDX_KM_SERV_FECHA_R     |     1 |       |    13   (0)| 00:00:01 |        |      |
+|   8 |       REMOTE                             | TR_EMPRESA_RUTA         |  1013 | 50650 |    91   (0)| 00:00:01 | DBL_O~ | R->S |
+|   9 |      REMOTE                              | PLACAS_OPERATIVAS       |     1 |    26 |     2   (0)| 00:00:01 | DBL_O~ | R->S |
+|  10 |     REMOTE                               | TM_VEHICULO             |     1 |    14 |     1   (0)| 00:00:01 | DBL_O~ | R->S |
+|  11 |    TABLE ACCESS FULL                     | SICM_KM_OBSERVACION     |  8079 |   102K|    68   (0)| 00:00:01 |        |      |
+------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("SKO"."ID_SERVICIO"(+)="S"."ID_SERVICIO")
+   5 - access("TER"."CODIGO_RUTA"="S"."CODIGO_RUTA")
+   6 - filter(NVL("S"."TRAMAS_TOTAL",0)>0)
+   7 - access("S"."FECHA_SERVICIO">=TO_DATE(' 2026-06-03 00:00:00', 'syyyy-mm-dd hh24:mi:ss') AND 
+              "S"."FECHA_SERVICIO"<=TO_DATE(' 2026-07-02 00:00:00', 'syyyy-mm-dd hh24:mi:ss'))
+ 
+Remote SQL Information (identified by operation id):
+----------------------------------------------------
+ 
+   8 - SELECT "CODIGO_RUTA","LONGITUD_IDA","LONGITUD_VUELTA" FROM "TR_EMPRESA_RUTA" "TER" (accessing 'DBL_ORCLATU' )
+ 
+   9 - SELECT "PLACA","FECHA_OPERATIVA" FROM "VEHICULOS"."PLACAS_OPERATIVAS" "PO" WHERE "PLACA"=:1 AND "FECHA_OPERATIVA"=:2 
+       AND "FECHA_OPERATIVA"<=TO_DATE(' 2026-07-02 00:00:00', 'syyyy-mm-dd hh24:mi:ss') AND "FECHA_OPERATIVA">=TO_DATE(' 
+       2026-06-03 00:00:00', 'syyyy-mm-dd hh24:mi:ss') (accessing 'DBL_ORCLATU' )
+ 
+  10 - SELECT "PLACA" FROM "TM_VEHICULO" "TV" WHERE "PLACA"=:1 (accessing 'DBL_ORCLATU' )
+ 
+ 
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+(43 filas)
+
+==========================================================================================
+SELECT TABLE_NAME, LAST_ANALYZED, NUM_ROWS, PARTITIONED FROM USER_TABLES WHERE TABLE_NAME IN ('SICM_KM_SERVICIO_RECALC','SICM_KM_OBSERVACION','SICM_KM_OBSERVACION_MOTIVO')
+==========================================================================================
+TABLE_NAME | LAST_ANALYZED | NUM_ROWS | PARTITIONED
+------------------------------------------------------------------------------------------
+SICM_KM_OBSERVACION | <null> | <null> | NO
+SICM_KM_OBSERVACION_MOTIVO | <null> | <null> | NO
+SICM_KM_SERVICIO_RECALC | 5/06/2026 16:43:36 | 0 | NO
+(3 filas)
+
+==========================================================================================
+SELECT INDEX_NAME, TABLE_NAME, STATUS, LAST_ANALYZED, NUM_ROWS, DISTINCT_KEYS FROM USER_INDEXES WHERE TABLE_NAME IN ('SICM_KM_SERVICIO_RECALC','SICM_KM_OBSERVACION','SICM_KM_OBSERVACION_MOTIVO')
+==========================================================================================
+INDEX_NAME | TABLE_NAME | STATUS | LAST_ANALYZED | NUM_ROWS | DISTINCT_KEYS
+------------------------------------------------------------------------------------------
+PK_SICM_KM_OBSERVACION | SICM_KM_OBSERVACION | VALID | <null> | <null> | <null>
+PK_SICM_KM_OBSERVACION_MOTIVO | SICM_KM_OBSERVACION_MOTIVO | VALID | <null> | <null> | <null>
+IDX_KM_SERV_ESTADO_R | SICM_KM_SERVICIO_RECALC | VALID | 5/06/2026 18:49:53 | 890537 | 1
+IDX_KM_SERV_FECHA_R | SICM_KM_SERVICIO_RECALC | VALID | 5/06/2026 18:49:56 | 890537 | 26
+IDX_KM_SERV_PLACA_R | SICM_KM_SERVICIO_RECALC | VALID | 5/06/2026 18:49:58 | 890537 | 4585
+IDX_KM_SERV_RUTA_R | SICM_KM_SERVICIO_RECALC | VALID | 5/06/2026 18:50:00 | 890537 | 114
+IDX_KM_SERV_TSINI_R | SICM_KM_SERVICIO_RECALC | VALID | 5/06/2026 18:50:03 | 890537 | 890537
+PK_KM_SERVICIO_RECALC | SICM_KM_SERVICIO_RECALC | VALID | 5/06/2026 18:50:04 | 890537 | 890537
+(8 filas)
+
+==========================================================================================
+SELECT COUNT(*) FROM SICM_KM_SERVICIO_RECALC WHERE FECHA_SERVICIO BETWEEN DATE '2026-06-03' AND DATE '2026-07-02'
+==========================================================================================
+COUNT(*)
+------------------------------------------------------------------------------------------
+1258816
+(1 filas)
+

@@ -1,0 +1,17 @@
+== RECALC-REPODOS env=PROD (172.18.0.156/ORCL) modo=lote ==
+Conectado (solo lectura de padron/geometria/periodo1 + escritura SOLO en SICM_REPO2_*).
+Empresas a procesar: 33 (carpeta base: D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS).
+
+=== 003-20609184834 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 004-20101285449 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 006-20195876496 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 012-20610055631 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 014-20504326617 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 019-20605514708 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 022-20109842380 (21 archivo(s)) ===

@@ -1,0 +1,14 @@
+Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+WITH base AS (
+  SELECT t.ID_SERVICIO,
+         s.SENTIDO              AS CUR_SENT,
+         t.SENTIDO_TRAMA        AS ST,
+         t.MOTIVO_DESCARTE      AS MOT,
+         t.DENTRO_BUFFER        AS DB...
+==========================================================================================
+SERVICIOS | SERV_FLIP | TOTAL_POSTEOS | CAMBIO_SENT_TOTAL | POSTEOS_RECUP | RECUP_EN_BUFFER
+------------------------------------------------------------------------------------------
+59023 | 128 | 23172559 | 225790 | 85171 | 84779
+(1 filas)
+

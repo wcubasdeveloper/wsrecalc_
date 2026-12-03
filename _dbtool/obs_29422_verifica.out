@@ -1,0 +1,42 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT 'OFICIAL' ORIGEN, MIN(FECHA_HORA) INICIO, MAX(FECHA_HORA) FIN, COUNT(*) PUNTOS,
+       ROUND(SUM(CASE WHEN CONTABILIZADO=1 THEN KM_TRAMO ELSE 0 END),2) KM_CONTABILIZADO
+FROM SICM_KM_TRAZA_RECAL...
+==========================================================================================
+ORIGEN | INICIO | FIN | PUNTOS | KM_CONTABILIZADO
+------------------------------------------------------------------------------------------
+OFICIAL | 27/06/2026 05:55:07 | 27/06/2026 09:15:24 | 667 | 46.88
+(1 filas)
+
+==========================================================================================
+SELECT 'CSV' ORIGEN, MIN(TIMESTAMP) INICIO, MAX(TIMESTAMP) FIN, COUNT(*) PUNTOS, NULL KM_CONTABILIZADO
+FROM SICM_KM_TRAZA_CORREGIDA WHERE ID_OBSERVACION = 29422
+==========================================================================================
+ORIGEN | INICIO | FIN | PUNTOS | KM_CONTABILIZADO
+------------------------------------------------------------------------------------------
+CSV | 27/06/2026 05:55:07 | 27/06/2026 08:11:00 | 829 | <null>
+(1 filas)
+
+==========================================================================================
+SELECT v.HORA_INICIO, v.HORA_FIN, v.KM_COMERCIALES, v.KM_COMERCIALES_APROBADO, v.KM_RUTA_SENTIDO
+FROM V_SICM_KM_SERVICIO_RECALC v WHERE v.ID_SERVICIO = 13850839
+==========================================================================================
+HORA_INICIO | HORA_FIN | KM_COMERCIALES | KM_COMERCIALES_APROBADO | KM_RUTA_SENTIDO
+------------------------------------------------------------------------------------------
+27/06/2026 05:55:00 | 27/06/2026 09:15:44 | 46.883 | 46.883 | 53.17
+(1 filas)
+
+==========================================================================================
+SELECT NVL(MOTIVO_DESCARTE,'(CONTABILIZADO)') MOTIVO, COUNT(*), ROUND(SUM(KM_TRAMO),2) KM,
+       TO_CHAR(MIN(FECHA_HORA),'HH24:MI:SS') DESDE, TO_CHAR(MAX(FECHA_HORA),'HH24:MI:SS') HASTA
+FROM SICM_KM_...
+==========================================================================================
+MOTIVO | COUNT(*) | KM | DESDE | HASTA
+------------------------------------------------------------------------------------------
+INICIO_VIAJE | 1 | 0 | 05:55:07 | 05:55:07
+VELOCIDAD_CERO | 57 | 0 | 05:55:17 | 09:15:24
+(CONTABILIZADO) | 605 | 46.88 | 05:56:47 | 09:15:14
+SALTO_DISTANCIA | 4 | 0 | 08:11:00 | 08:54:42
+(4 filas)
+

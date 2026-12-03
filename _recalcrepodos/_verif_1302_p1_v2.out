@@ -1,0 +1,96 @@
+== RECALC-REPODOS env=DEV (10.100.104.87/ORCLATU) modo=cargar ==
+Conectado (solo lectura de padron/geometria/periodo1 + escritura SOLO en SICM_REPO2_*).
+CSV leido: 11919286 filas de datos (archivo: huascar-1302_part1.csv, hash=156259bee2cd...).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 287 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 7362315 / 11919286.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 14288 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+  AVISO: placa AUE729 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AHC899 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa A1A732 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ATV788 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa T1W782 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ATU714 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ATT739 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa T1W783 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa BFE882 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa F2X920 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa A4W738 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ATT924 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa B3I754 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa CHS227 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa B9E704 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ATV929 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ALU872 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa BAK937 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ATV715 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa BFG941 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ALE721 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa B3L718 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa T1W776 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa A0T717 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa D5S744 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AAU821 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa BAN888 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ASP934 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ALD807 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa F6O958 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ALE710 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa F5M714 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa APF888 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa BFD756 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AMW714 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa B3K727 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa BAM802 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AWT708 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AHB801 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa B3I752 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa T1W775 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa BFD925 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa B3K749 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ATT778 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AFG888 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa CCD652 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AFJ840 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AFI890 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ALF793 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa A7B746 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AHP813 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa B1N718 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa CMG314 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa A4X755 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa BXG634 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa BYP372 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ASZ890 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AUV821 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ATV747 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa T1W781 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ATT821 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AHC857 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa F5Z750 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AWP870 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa BZV694 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ADN831 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa BWK656 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa BAN759 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa B3I764 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa F5I810 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa F5Z835 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa A0Z712 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa BAP879 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa B3I734 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AUV881 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ANR713 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa A2U781 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa A4Z785 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa A1D785 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa A7M797 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa F9D878 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ALD806 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ATT938 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 83 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 0 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=7.
+
+== FIN CARGA 7 == filasCSV:11919286 procesadas:7362315 fueraRango:4158808 rucAjeno:0 sinProgramacion:0 rechazoTecnico:398163 servicios:5329 kmCalculado:231700.92
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.

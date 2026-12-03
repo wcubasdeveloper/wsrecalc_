@@ -1,0 +1,54 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('VIEW','V_SICM_KM_SERVICIO_RECALC'), 2000, 1900) FROM DUAL
+==========================================================================================
+DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('VIEW','V_SICM_KM_SERVICIO_RECALC'),2000,1900)
+------------------------------------------------------------------------------------------
+_ORCLATU po 	-- Solo vehiculos que esten programados
+    ON po.PLACA = s.PLACA 
+    AND po.FECHA_OPERATIVA = s.FECHA_SERVICIO
+INNER JOIN TR_EMPRESA_RUTA@DBL_ORCLATU ter 
+	ON ter.CODIGO_RUTA  = s.CODIGO_RUTA
+INNER JOIN TM_VEHICULO@DBL_ORCLATU tv
+	ON tv.PLACA = s.PLACA 
+LEFT JOIN SICM_KM_OBSERVACION sko 
+	ON sko.ID_SERVICIO = s.ID_SERVICIO 
+LEFT JOIN SICM_KM_OBSERVACION_MOTIVO skom 
+	ON skom.ID_MOTIVO = sko.ID_MOTIVO_RECHAZO 
+	AND skom.ESTADO = 1
+WHERE s.FECHA_SERVICIO >= TO_DATE('03/06/2026', 'DD/MM/YYYY') -- Solo los servicios mayor a la fecha de emision del DU
+  AND NVL(s.TRAMAS_TOTAL, 0) > 0
+(1 filas)
+
+==========================================================================================
+SELECT DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('VIEW','V_SICM_KM_SERVICIO_RECALC'), 2000, 3900) FROM DUAL
+==========================================================================================
+DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('VIEW','V_SICM_KM_SERVICIO_RECALC'),2000,3900)
+------------------------------------------------------------------------------------------
+<null>
+(1 filas)
+
+==========================================================================================
+SELECT DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('VIEW','V_SICM_KM_SERVICIO_RECALC'), 2000, 5900) FROM DUAL
+==========================================================================================
+DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('VIEW','V_SICM_KM_SERVICIO_RECALC'),2000,5900)
+------------------------------------------------------------------------------------------
+<null>
+(1 filas)
+
+==========================================================================================
+SELECT DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('VIEW','V_SICM_KM_SERVICIO_RECALC'), 2000, 7900) FROM DUAL
+==========================================================================================
+DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('VIEW','V_SICM_KM_SERVICIO_RECALC'),2000,7900)
+------------------------------------------------------------------------------------------
+<null>
+(1 filas)
+
+==========================================================================================
+SELECT DBMS_LOB.GETLENGTH(DBMS_METADATA.GET_DDL('VIEW','V_SICM_KM_SERVICIO_RECALC')) FROM DUAL
+==========================================================================================
+DBMS_LOB.GETLENGTH(DBMS_METADATA.GET_DDL('VIEW','V_SICM_KM_SERVICIO_RECALC'))
+------------------------------------------------------------------------------------------
+2499
+(1 filas)
+

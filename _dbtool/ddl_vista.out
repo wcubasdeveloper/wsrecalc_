@@ -1,0 +1,99 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT TEXT_LENGTH FROM ALL_VIEWS WHERE VIEW_NAME = 'V_SICM_KM_SERVICIO_RECALC'
+==========================================================================================
+TEXT_LENGTH
+------------------------------------------------------------------------------------------
+1823
+(1 filas)
+
+==========================================================================================
+SELECT DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('VIEW','V_SICM_KM_SERVICIO_RECALC'), 1900, 1) PARTE1 FROM dual
+==========================================================================================
+PARTE1
+------------------------------------------------------------------------------------------
+
+  CREATE OR REPLACE FORCE EDITIONABLE VIEW "SISSUBSIDIO"."V_SICM_KM_SERVICIO_RECALC" ("ID_SERVICIO", "PLACA", "IMEI", "CODIGO_RUTA", "SENTIDO", "SENTIDO_ORIGINAL", "SENTIDO_CORREGIDO", "RUC_EMPRESA", "DNI_CONDUCTOR", "TSINITIALTRIP", "FECHA_SERVICIO", "HORA_INICIO", "HORA_FIN", "LARGO_RUTA_KM", "KM_COMERCIALES", "KM_TOTALES_HAVERSINE", "FRACCION_INICIO", "FRACCION_FIN", "RESULTADO_SERVICIO", "TRAMAS_TOTAL", "TRAMAS_EN_RUTA", "TRAMAS_FUERA_RUTA", "TRAMAS_DESCARTADAS", "PORCENTAJE_EN_RUTA", "ID_ESTADO", "MOTIVO_CIERRE", "FECHA_REGISTRO", "FLAG_ESTADO", "KM_ADICIONAL_APROBADO", "KM_RUTA_SENTIDO", "KM_COMERCIALES_APROBADO", "CARROCERIA_SUBSIDIO", "MOTIVO_RECHAZO") AS 
+  SELECT 
+    s.ID_SERVICIO,
+    s.PLACA,
+    s.IMEI,
+    s.CODIGO_RUTA,
+    s.SENTIDO,
+    s.SENTIDO_ORIGINAL,
+    s.SENTIDO_CORREGIDO,
+    s.RUC_EMPRESA,
+    s.DNI_CONDUCTOR,
+    s.TSINITIALTRIP,
+    s.FECHA_SERVICIO,
+    s.HORA_INICIO,
+    s.HORA_FIN,
+    s.LARGO_RUTA_KM,
+    s.KM_COMERCIALES,
+    s.KM_TOTALES_HAVERSINE,
+    s.FRACCION_INICIO,
+    s.FRACCION_FIN,
+    s.RESULTADO_SERVICIO,
+    s.TRAMAS_TOTAL,
+    s.TRAMAS_EN_RUTA,
+    s.TRAMAS_FUERA_RUTA,
+    s.TRAMAS_DESCARTADAS,
+    s.PORCENTAJE_EN_RUTA,
+    s.ID_ESTADO,
+    s.MOTIVO_CIERRE,
+    s.FECHA_REGISTRO,
+    s.FLAG_ESTADO,
+    s.KM_ADICIONAL_APROBADO,
+    CASE s.SENTIDO
+    	WHEN 'I' THEN ter.LONGITUD_IDA
+    	WHEN 'V' THEN ter.LONGITUD_VUELTA
+    	ELSE 0
+	END AS KM_RUTA_SENTIDO,
+	CASE 
+        WHEN s.KM_COMERCIALES > (CASE s.SENTIDO WHEN 'I' THEN ter.LONGITUD_IDA WHEN 'V' THEN ter.LONGITUD_VUELTA ELSE 0 END) + 2
+        THEN ROUND((CASE s.SENTIDO WHEN 'I' THEN ter.LONGITUD_IDA WHEN 'V' THEN ter.LONGITUD_VUELTA ELSE 0 END) + 2, 2)
+        ELSE s.KM_COMERCIALES
+    END AS KM_COMERCIALES_APROBADO,
+    tv.CARROCERIA_SUBSIDIO,
+	skom.NOM_MOTIVO   AS MOTIVO_RECHAZO
+FROM SISSUBSIDIO.SICM_KM_SERVICIO_RECALC s
+INNER JOIN VEHICULOS.PLACAS_OPERATIVAS@DBL_
+(1 filas)
+
+==========================================================================================
+SELECT DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('VIEW','V_SICM_KM_SERVICIO_RECALC'), 1900, 1901) PARTE2 FROM dual
+==========================================================================================
+PARTE2
+------------------------------------------------------------------------------------------
+ORCLATU po 	-- Solo vehiculos que esten programados
+    ON po.PLACA = s.PLACA 
+    AND po.FECHA_OPERATIVA = s.FECHA_SERVICIO
+INNER JOIN TR_EMPRESA_RUTA@DBL_ORCLATU ter 
+	ON ter.CODIGO_RUTA  = s.CODIGO_RUTA
+INNER JOIN TM_VEHICULO@DBL_ORCLATU tv
+	ON tv.PLACA = s.PLACA 
+LEFT JOIN SICM_KM_OBSERVACION sko 
+	ON sko.ID_SERVICIO = s.ID_SERVICIO 
+LEFT JOIN SICM_KM_OBSERVACION_MOTIVO skom 
+	ON skom.ID_MOTIVO = sko.ID_MOTIVO_RECHAZO 
+	AND skom.ESTADO = 1
+WHERE s.FECHA_SERVICIO >= TO_DATE('03/06/2026', 'DD/MM/YYYY') -- Solo los servicios mayor a la fecha de emision del DU
+  AND NVL(s.TRAMAS_TOTAL, 0) > 0
+(1 filas)
+
+==========================================================================================
+SELECT DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('VIEW','V_SICM_KM_SERVICIO_RECALC'), 1900, 3801) PARTE3 FROM dual
+==========================================================================================
+PARTE3
+------------------------------------------------------------------------------------------
+<null>
+(1 filas)
+
+==========================================================================================
+SELECT DBMS_LOB.SUBSTR(DBMS_METADATA.GET_DDL('VIEW','V_SICM_KM_SERVICIO_RECALC'), 1900, 5701) PARTE4 FROM dual
+==========================================================================================
+PARTE4
+------------------------------------------------------------------------------------------
+<null>
+(1 filas)
+

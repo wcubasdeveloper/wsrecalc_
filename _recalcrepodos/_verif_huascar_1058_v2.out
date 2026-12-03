@@ -1,0 +1,39 @@
+== RECALC-REPODOS env=DEV (10.100.104.87/ORCLATU) modo=cargar ==
+Conectado (solo lectura de padron/geometria/periodo1 + escritura SOLO en SICM_REPO2_*).
+CSV leido: 4086974 filas de datos (archivo: huascar-1058.csv, hash=bb87a42a3cb5...).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 287 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 2498375 / 4086974.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 21216 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+  AVISO: placa AMR861 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ASQ705 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ASR758 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AMT801 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AMR930 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AMS711 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AMS802 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa B3S714 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa APP814 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AMS761 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ASS728 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa D5A700 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AMR873 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa APP757 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AST776 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa B3S718 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa APP886 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa APO923 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ASQ748 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AMS712 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AMR828 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa C9Z727 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa APO922 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ASQ798 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa AKS708 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa APQ720 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 26 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 0 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=2.
+
+== FIN CARGA 2 == filasCSV:4086974 procesadas:2498375 fueraRango:1588599 rucAjeno:0 sinProgramacion:0 rechazoTecnico:0 servicios:908 kmCalculado:82113.69
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.

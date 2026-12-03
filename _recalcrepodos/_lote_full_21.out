@@ -1,0 +1,279 @@
+== RECALC-REPODOS env=PROD (172.18.0.156/ORCL) modo=lote ==
+Conectado (solo lectura de padron/geometria/periodo1 + escritura SOLO en SICM_REPO2_*).
+Empresas a procesar: 33 (carpeta base: D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS).
+
+=== 003-20609184834 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 004-20101285449 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 006-20195876496 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 012-20610055631 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 014-20504326617 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 019-20605514708 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 022-20109842380 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 025-20137007534 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 026-20379038761 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 029-20139392923 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 032-20303118251 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 035-20505103441 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 036-20138179363 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 038-20155274477 (20 archivo(s)) ===
+  Formato minimo OK en todos los archivos. Procesando...
+  -- ruta_1231_2026-06-13.csv --
+CSV ya parseado (validacion previa): 300842 filas de datos (archivo: ruta_1231_2026-06-13.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 295325 / 300842.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 54 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 994 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=94.
+
+== FIN CARGA 94 == filasCSV:300842 procesadas:295325 fueraRango:0 rucAjeno:0 rechazoTecnico:5517 servicios:290 kmCalculado:9206.32 autoAprobados:1 pendientes:2 noAplica:287 (excedeTope:0/0.00km fueraVentana:287/9130.10km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-14.csv --
+CSV ya parseado (validacion previa): 177700 filas de datos (archivo: ruta_1231_2026-06-14.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 177700 / 177700.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 39 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 721 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=95.
+
+== FIN CARGA 95 == filasCSV:177700 procesadas:177700 fueraRango:0 rucAjeno:0 rechazoTecnico:0 servicios:154 kmCalculado:6036.11 autoAprobados:1 pendientes:1 noAplica:152 (excedeTope:0/0.00km fueraVentana:152/6035.85km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-15.csv --
+CSV ya parseado (validacion previa): 339890 filas de datos (archivo: ruta_1231_2026-06-15.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 325610 / 339890.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 58 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 1053 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=96.
+
+== FIN CARGA 96 == filasCSV:339890 procesadas:325610 fueraRango:0 rucAjeno:0 rechazoTecnico:14280 servicios:309 kmCalculado:10309.14 autoAprobados:0 pendientes:5 noAplica:304 (excedeTope:0/0.00km fueraVentana:304/10278.49km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-16.csv --
+CSV ya parseado (validacion previa): 331631 filas de datos (archivo: ruta_1231_2026-06-16.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 319481 / 331631.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2134 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 59 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 1073 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=97.
+
+== FIN CARGA 97 == filasCSV:331631 procesadas:319481 fueraRango:0 rucAjeno:0 rechazoTecnico:12150 servicios:321 kmCalculado:9938.27 autoAprobados:0 pendientes:1 noAplica:320 (excedeTope:0/0.00km fueraVentana:320/9938.06km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-17.csv --
+CSV ya parseado (validacion previa): 355612 filas de datos (archivo: ruta_1231_2026-06-17.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 348430 / 355612.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2134 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 60 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 1084 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=98.
+
+== FIN CARGA 98 == filasCSV:355612 procesadas:348430 fueraRango:0 rucAjeno:0 rechazoTecnico:7182 servicios:335 kmCalculado:11002.52 autoAprobados:0 pendientes:3 noAplica:332 (excedeTope:0/0.00km fueraVentana:332/11001.20km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-18.csv --
+CSV ya parseado (validacion previa): 338129 filas de datos (archivo: ruta_1231_2026-06-18.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 330919 / 338129.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2134 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 58 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 1052 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=99.
+
+== FIN CARGA 99 == filasCSV:338129 procesadas:330919 fueraRango:0 rucAjeno:0 rechazoTecnico:7210 servicios:338 kmCalculado:10545.33 autoAprobados:0 pendientes:3 noAplica:335 (excedeTope:0/0.00km fueraVentana:335/10497.86km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-19.csv --
+CSV ya parseado (validacion previa): 336035 filas de datos (archivo: ruta_1231_2026-06-19.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 336030 / 336035.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2524 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 60 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 1094 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=100.
+
+== FIN CARGA 100 == filasCSV:336035 procesadas:336030 fueraRango:0 rucAjeno:0 rechazoTecnico:5 servicios:352 kmCalculado:10357.13 autoAprobados:0 pendientes:0 noAplica:352 (excedeTope:0/0.00km fueraVentana:352/10357.13km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-20.csv --
+CSV ya parseado (validacion previa): 287622 filas de datos (archivo: ruta_1231_2026-06-20.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 287622 / 287622.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2524 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 51 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 940 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=101.
+
+== FIN CARGA 101 == filasCSV:287622 procesadas:287622 fueraRango:0 rucAjeno:0 rechazoTecnico:0 servicios:291 kmCalculado:8964.77 autoAprobados:0 pendientes:0 noAplica:291 (excedeTope:0/0.00km fueraVentana:291/8964.77km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-21.csv --
+CSV ya parseado (validacion previa): 117166 filas de datos (archivo: ruta_1231_2026-06-21.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 117166 / 117166.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2524 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 31 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 585 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=102.
+
+== FIN CARGA 102 == filasCSV:117166 procesadas:117166 fueraRango:0 rucAjeno:0 rechazoTecnico:0 servicios:102 kmCalculado:3971.94 autoAprobados:1 pendientes:1 noAplica:100 (excedeTope:0/0.00km fueraVentana:100/3954.44km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-22.csv --
+CSV ya parseado (validacion previa): 305957 filas de datos (archivo: ruta_1231_2026-06-22.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 299012 / 305957.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2524 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 55 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 1009 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=103.
+
+== FIN CARGA 103 == filasCSV:305957 procesadas:299012 fueraRango:0 rucAjeno:0 rechazoTecnico:6945 servicios:278 kmCalculado:9971.38 autoAprobados:0 pendientes:3 noAplica:275 (excedeTope:0/0.00km fueraVentana:275/9969.94km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-23.csv --
+CSV ya parseado (validacion previa): 346665 filas de datos (archivo: ruta_1231_2026-06-23.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 340265 / 346665.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2524 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 62 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 1121 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=104.
+
+== FIN CARGA 104 == filasCSV:346665 procesadas:340265 fueraRango:0 rucAjeno:0 rechazoTecnico:6400 servicios:331 kmCalculado:10627.18 autoAprobados:2 pendientes:3 noAplica:326 (excedeTope:0/0.00km fueraVentana:326/10625.32km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-24.csv --
+CSV ya parseado (validacion previa): 331646 filas de datos (archivo: ruta_1231_2026-06-24.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 324385 / 331646.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2524 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 59 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 1080 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=105.
+
+== FIN CARGA 105 == filasCSV:331646 procesadas:324385 fueraRango:0 rucAjeno:0 rechazoTecnico:7261 servicios:320 kmCalculado:9857.57 autoAprobados:0 pendientes:0 noAplica:320 (excedeTope:0/0.00km fueraVentana:320/9857.57km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-25.csv --
+CSV ya parseado (validacion previa): 330581 filas de datos (archivo: ruta_1231_2026-06-25.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 323093 / 330581.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2524 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 55 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 1011 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=106.
+
+== FIN CARGA 106 == filasCSV:330581 procesadas:323093 fueraRango:0 rucAjeno:0 rechazoTecnico:7488 servicios:305 kmCalculado:10036.52 autoAprobados:0 pendientes:2 noAplica:303 (excedeTope:0/0.00km fueraVentana:303/10036.33km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-26.csv --
+CSV ya parseado (validacion previa): 315476 filas de datos (archivo: ruta_1231_2026-06-26.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 308152 / 315476.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2524 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 58 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 1051 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=107.
+
+== FIN CARGA 107 == filasCSV:315476 procesadas:308152 fueraRango:0 rucAjeno:0 rechazoTecnico:7324 servicios:316 kmCalculado:9459.23 autoAprobados:0 pendientes:1 noAplica:315 (excedeTope:0/0.00km fueraVentana:315/9458.41km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-27.csv --
+CSV ya parseado (validacion previa): 305325 filas de datos (archivo: ruta_1231_2026-06-27.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 305325 / 305325.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2524 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 56 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 1025 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=108.
+
+== FIN CARGA 108 == filasCSV:305325 procesadas:305325 fueraRango:0 rucAjeno:0 rechazoTecnico:0 servicios:309 kmCalculado:9508.78 autoAprobados:0 pendientes:1 noAplica:308 (excedeTope:0/0.00km fueraVentana:308/9476.08km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-28.csv --
+CSV ya parseado (validacion previa): 193350 filas de datos (archivo: ruta_1231_2026-06-28.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 193350 / 193350.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2524 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 43 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 811 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=109.
+
+== FIN CARGA 109 == filasCSV:193350 procesadas:193350 fueraRango:0 rucAjeno:0 rechazoTecnico:0 servicios:161 kmCalculado:6928.57 autoAprobados:3 pendientes:2 noAplica:156 (excedeTope:0/0.00km fueraVentana:156/6908.06km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-29.csv --
+CSV ya parseado (validacion previa): 45125 filas de datos (archivo: ruta_1231_2026-06-29.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 45125 / 45125.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2524 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 18 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 347 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=110.
+
+== FIN CARGA 110 == filasCSV:45125 procesadas:45125 fueraRango:0 rucAjeno:0 rechazoTecnico:0 servicios:33 kmCalculado:1461.65 autoAprobados:2 pendientes:0 noAplica:31 (excedeTope:0/0.00km fueraVentana:31/1461.49km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-06-30.csv --
+CSV ya parseado (validacion previa): 331137 filas de datos (archivo: ruta_1231_2026-06-30.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 324049 / 331137.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2524 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 55 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 1016 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=111.
+
+== FIN CARGA 111 == filasCSV:331137 procesadas:324049 fueraRango:0 rucAjeno:0 rechazoTecnico:7088 servicios:319 kmCalculado:10245.12 autoAprobados:0 pendientes:1 noAplica:318 (excedeTope:0/0.00km fueraVentana:318/10242.90km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-07-01.csv --
+CSV ya parseado (validacion previa): 300854 filas de datos (archivo: ruta_1231_2026-07-01.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 297232 / 300854.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2524 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 58 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 1062 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=112.
+
+== FIN CARGA 112 == filasCSV:300854 procesadas:297232 fueraRango:0 rucAjeno:0 rechazoTecnico:3622 servicios:312 kmCalculado:9408.46 autoAprobados:2 pendientes:7 noAplica:303 (excedeTope:0/0.00km fueraVentana:303/9398.73km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta_1231_2026-07-02.csv --
+CSV ya parseado (validacion previa): 315632 filas de datos (archivo: ruta_1231_2026-07-02.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 69 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 308801 / 315632.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 113400 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 2524 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 54 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 982 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=113.
+
+== FIN CARGA 113 == filasCSV:315632 procesadas:308801 fueraRango:0 rucAjeno:0 rechazoTecnico:6831 servicios:321 kmCalculado:9935.84 autoAprobados:0 pendientes:10 noAplica:311 (excedeTope:0/0.00km fueraVentana:311/9931.49km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\038-20155274477
+
+=== 039-20164563066 (20 archivo(s)) ===
+  RECHAZADO: 20 de 20 archivo(s) no cumplen el formato minimo -- no se procesa nada de esta empresa.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\039-20164563066
+
+=== 040-20492943011 (20 archivo(s)) ===

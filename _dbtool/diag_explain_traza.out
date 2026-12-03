@@ -1,0 +1,48 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+EXPLAIN PLAN FOR
+SELECT FECHA_HORA, LATITUD, LONGITUD, VELOCIDAD, CONTABILIZADO, MOTIVO_DESCARTE
+FROM SICM_KM_TRAZA_RECALC WHERE ID_SERVICIO = 20744545 ORDER BY FECHA_HORA
+==========================================================================================
+OK (ExecuteNonQuery, filas afectadas: -1)
+
+==========================================================================================
+SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY)
+==========================================================================================
+PLAN_TABLE_OUTPUT
+------------------------------------------------------------------------------------------
+Plan hash value: 3873973444
+ 
+-------------------------------------------------------------------------------------------
+| Id  | Operation          | Name                 | Rows  | Bytes | Cost (%CPU)| Time     |
+-------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT   |                      |     1 |   105 |     3  (34)| 00:00:01 |
+|   1 |  SORT ORDER BY     |                      |     1 |   105 |     3  (34)| 00:00:01 |
+|*  2 |   TABLE ACCESS FULL| SICM_KM_TRAZA_RECALC |     1 |   105 |     2   (0)| 00:00:01 |
+-------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - filter("ID_SERVICIO"=20744545)
+(14 filas)
+
+==========================================================================================
+SELECT INDEX_NAME, STATUS, LAST_ANALYZED, NUM_ROWS, DISTINCT_KEYS, CLUSTERING_FACTOR
+FROM USER_INDEXES WHERE TABLE_NAME='SICM_KM_TRAZA_RECALC'
+==========================================================================================
+INDEX_NAME | STATUS | LAST_ANALYZED | NUM_ROWS | DISTINCT_KEYS | CLUSTERING_FACTOR
+------------------------------------------------------------------------------------------
+IDX_KM_TRZ_SERVICIO_R | VALID | 5/06/2026 18:50:50 | 19474646 | 890537 | 327165
+PK_SICM_KM_TRAZA_RECALC | VALID | 6/06/2026 00:56:16 | 37228600 | 37228600 | 594045
+IDX_KM_TRAZA_PLACA_R | VALID | 6/06/2026 00:59:52 | 37228600 | 33840109 | 610930
+(3 filas)
+
+==========================================================================================
+SELECT TABLE_NAME, LAST_ANALYZED, NUM_ROWS, PARTITIONED FROM USER_TABLES WHERE TABLE_NAME='SICM_KM_TRAZA_RECALC'
+==========================================================================================
+TABLE_NAME | LAST_ANALYZED | NUM_ROWS | PARTITIONED
+------------------------------------------------------------------------------------------
+SICM_KM_TRAZA_RECALC | 5/06/2026 16:43:36 | 0 | NO
+(1 filas)
+

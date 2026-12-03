@@ -1,0 +1,28 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT ID_OBSERVACION, FLAG_ESTADO, KM_AJUSTADO, ID_MOTIVO_RECHAZO, AREA_RESPONSABLE,
+       USUARIO_RESOLUCION_DO, COMENTARIO_RESOLUCION_DO, TO_CHAR(FECHA_RESOLUCION_DO,'YYYY-MM-DD HH24:MI:SS') FECHA...
+==========================================================================================
+ID_OBSERVACION | FLAG_ESTADO | KM_AJUSTADO | ID_MOTIVO_RECHAZO | AREA_RESPONSABLE | USUARIO_RESOLUCION_DO | COMENTARIO_RESOLUCION_DO | FECHA_RESOLUCION_DO
+------------------------------------------------------------------------------------------
+41 | APROBADO | 12.18 | <null> | DIR | <null> | Aprobado automáticamente: motor de validación aplica reglas de (buffer 1km + desvíos autorizados, SALTO_DISTANCIA, VELOCIDAD_CERO) sobre CSV cargada. | 2026-07-10 20:40:41
+61 | APROBADO | 9.31 | <null> | DIR | <null> | Aprobado automáticamente: motor de validación aplica reglas de (buffer 1km + desvíos autorizados, SALTO_DISTANCIA, VELOCIDAD_CERO) sobre CSV cargada. | 2026-07-10 20:40:41
+81 | APROBADO | 1.46 | <null> | DIR | <null> | Aprobado automáticamente: motor de validación aplica reglas de (buffer 1km + desvíos autorizados, SALTO_DISTANCIA, VELOCIDAD_CERO) sobre CSV cargada. | 2026-07-10 20:40:41
+481 | APROBADO | 18.42 | <null> | DIR | <null> | Aprobado automáticamente: motor de validación aplica reglas de (buffer 1km + desvíos autorizados, SALTO_DISTANCIA, VELOCIDAD_CERO) sobre CSV cargada. | 2026-07-10 20:40:41
+3501 | APROBADO | 2.24 | <null> | DIR | <null> | Aprobado automáticamente: motor de validación aplica reglas de (buffer 1km + desvíos autorizados, SALTO_DISTANCIA, VELOCIDAD_CERO) sobre CSV cargada. | 2026-07-10 20:40:41
+(5 filas)
+
+==========================================================================================
+SELECT sko.ID_OBSERVACION, sksr.ID_SERVICIO, sksr.FLAG_ESTADO, sksr.KM_COMERCIALES, sksr.KM_ADICIONAL_APROBADO
+FROM SICM_KM_OBSERVACION sko
+JOIN SICM_KM_SERVICIO_RECALC sksr ON sksr.ID_SERVICIO = sko....
+==========================================================================================
+ID_OBSERVACION | ID_SERVICIO | FLAG_ESTADO | KM_COMERCIALES | KM_ADICIONAL_APROBADO
+------------------------------------------------------------------------------------------
+41 | 13644208 | CORREGIDO | 27.742 | 12.18
+61 | 13644207 | CORREGIDO | 31.06 | 9.31
+81 | 14677626 | CORREGIDO | 35.165 | 1.46
+481 | 7901323 | CORREGIDO | 6.565 | 18.42
+3501 | 722188 | CORREGIDO | 37.83 | 2.24
+(5 filas)
+

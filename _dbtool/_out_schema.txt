@@ -1,0 +1,53 @@
+Data Source: DEV (10.100.104.87/ORCLATU)
+==========================================================================================
+SELECT COLUMN_NAME, DATA_TYPE, NULLABLE, DATA_DEFAULT
+FROM USER_TAB_COLUMNS
+WHERE TABLE_NAME = 'SICM_VEHICULO_MONITOREO'
+ORDER BY COLUMN_ID
+==========================================================================================
+COLUMN_NAME | DATA_TYPE | NULLABLE | DATA_DEFAULT
+------------------------------------------------------------------------------------------
+ID_VEHICULO_MONITOREO | NUMBER | N | 
+IMEI | VARCHAR2 | N | <null>
+PLACA | VARCHAR2 | N | <null>
+RUC | VARCHAR2 | N | <null>
+FECHA_HORA_TRACK | TIMESTAMP(6) | Y | <null>
+LATITUD | NUMBER | Y | <null>
+LONGITUD | NUMBER | Y | <null>
+VELOCIDAD | NUMBER | Y | <null>
+ORIENTACION | NUMBER | Y | <null>
+ID_ESTADO | NUMBER | Y | <null>
+FECHA_REGISTRO | DATE | Y | 
+FECHA_MODIFICACION | DATE | Y | <null>
+OBSERVACION | VARCHAR2 | Y | <null>
+RUTA | VARCHAR2 | Y | <null>
+SENTIDO | VARCHAR2 | Y | <null>
+ALTITUD | NUMBER | Y | <null>
+FECHORA_INI_VIAJE | TIMESTAMP(6) | Y | <null>
+DNI_CONDUCTOR | VARCHAR2 | Y | <null>
+ORIGEN | VARCHAR2 | Y | <null>
+(19 filas)
+
+==========================================================================================
+SELECT COLUMN_NAME, DATA_TYPE, NULLABLE, DATA_DEFAULT
+FROM USER_TAB_COLUMNS
+WHERE TABLE_NAME = 'SICM_UNIDAD_GPS'
+ORDER BY COLUMN_ID
+==========================================================================================
+COLUMN_NAME | DATA_TYPE | NULLABLE | DATA_DEFAULT
+------------------------------------------------------------------------------------------
+ID_UNIDAD_GPS | NUMBER | N | 
+ID_VEHICULO_MONITOREO | NUMBER | Y | <null>
+IMEI | VARCHAR2 | N | <null>
+MODELO | VARCHAR2 | Y | <null>
+NRO_SERIE | VARCHAR2 | Y | <null>
+MARCA | VARCHAR2 | Y | <null>
+ID_ESTADO | NUMBER | Y | <null>
+FECHA_CREACION | DATE | Y | 
+ID_USUARIO_CREA | NUMBER | Y | <null>
+ORIGEN_CREA | VARCHAR2 | Y | <null>
+FECHA_MODIFICACION | DATE | Y | <null>
+ID_USUARIO_MOD | NUMBER | Y | <null>
+ORIGEN_MODIFICA | VARCHAR2 | Y | <null>
+(13 filas)
+

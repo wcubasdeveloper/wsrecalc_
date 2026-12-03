@@ -1,0 +1,26 @@
+version: "3.9"
+services:
+  api:
+    build: ../src/Presentation.WebSocket
+    image: gps-ws-api:latest
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - Redis__ConnectionString=redis:6379,abortConnect=false
+      - Oracle__ConnectionString=User Id=SISSUBSIDIO;Password=changeme;Data Source=(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=10.100.104.87)(PORT=1521))(CONNECT_DATA=(SID=ORCLATU)));Pooling=true;Min Pool Size=5;Max Pool Size=200
+      - Batch__MaxBatchSize=500
+      - Batch__MaxFlushInterval=00:00:00.200
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports: [ "6379:6379" ]
+    command: ["redis-server","--appendonly","yes"]
+    restart: unless-stopped
+    volumes: [ "redisdata:/data" ]
+
+volumes:
+  redisdata:

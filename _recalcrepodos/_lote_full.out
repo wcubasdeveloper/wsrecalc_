@@ -1,0 +1,32 @@
+== RECALC-REPODOS env=PROD (172.18.0.156/ORCL) modo=lote ==
+Conectado (solo lectura de padron/geometria/periodo1 + escritura SOLO en SICM_REPO2_*).
+Empresas a procesar: 33 (carpeta base: D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS).
+
+=== 003-20609184834 (1 archivo(s)) ===
+  RECHAZADO: 1 de 1 archivo(s) no cumplen el formato minimo -- no se procesa nada de esta empresa.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\003-20609184834
+
+=== 004-20101285449 (1 archivo(s)) ===
+  RECHAZADO: 1 de 1 archivo(s) no cumplen el formato minimo -- no se procesa nada de esta empresa.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\004-20101285449
+
+=== 006-20195876496 (60 archivo(s)) ===
+  Formato minimo OK en todos los archivos. Procesando...
+  -- ruta 1137 01-julio-2026.csv --
+CSV leido: 159484 filas de datos (archivo: ruta 1137 01-julio-2026.csv, hash=6b08c273cd0b...).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 144 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 159484 / 159484.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 12932 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+  AVISO: placa AJS769 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa CWL659 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa D9Z962 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa ATJ716 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+  AVISO: placa F4V839 sin historial de viajes en el Periodo 1 (2026-06-03..2026-07-02) -> tope=0 km.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 85 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 1191 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=5.
+
+== FIN CARGA 5 == filasCSV:159484 procesadas:159484 fueraRango:0 rucAjeno:0 rechazoTecnico:0 servicios:455 kmCalculado:10416.28 autoAprobados:20 pendientes:1 noAplica:434 (excedeTope:26/629.52km fueraVentana:408/9301.84km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- ruta 1137 02-julio-2026.csv --

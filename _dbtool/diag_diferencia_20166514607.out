@@ -1,0 +1,43 @@
+Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT RUC, RAZON_SOCIAL FROM TM_EMPRESA@DBL_ORCLATU WHERE RUC='20166514607'
+==========================================================================================
+RUC | RAZON_SOCIAL
+------------------------------------------------------------------------------------------
+20166514607 | EMPRESA DE TRANSPORTES Y SERVICIOS GUADULFO SILVA CARBAJAL S.A
+(1 filas)
+
+==========================================================================================
+WITH rutas AS (
+  SELECT DISTINCT CODIGO_RUTA, LONGITUD_IDA, LONGITUD_VUELTA FROM TR_EMPRESA_RUTA@DBL_ORCLATU WHERE ID_ESTADO = 1
+)
+SELECT COUNT(*) SERVICIOS_BASE, COUNT(DISTINCT s.PLACA) PLACAS_BASE,...
+==========================================================================================
+SERVICIOS_BASE | PLACAS_BASE | KM_REAL_BASE | KM_APROBADO_BASE
+------------------------------------------------------------------------------------------
+363 | 104 | 38962.84 | 25850.52
+(1 filas)
+
+==========================================================================================
+SELECT COUNT(*) SERVICIOS_VISTA, COUNT(DISTINCT v.PLACA) PLACAS_VISTA,
+       ROUND(SUM(v.KM_COMERCIALES),2) KM_REAL_VISTA,
+       ROUND(SUM(v.KM_COMERCIALES_APROBADO),2) KM_APROBADO_VISTA
+FROM V_SICM...
+==========================================================================================
+SERVICIOS_VISTA | PLACAS_VISTA | KM_REAL_VISTA | KM_APROBADO_VISTA
+------------------------------------------------------------------------------------------
+131 | 68 | 13601.54 | 9305.78
+(1 filas)
+
+==========================================================================================
+WITH rutas AS (
+  SELECT DISTINCT CODIGO_RUTA, LONGITUD_IDA, LONGITUD_VUELTA FROM TR_EMPRESA_RUTA@DBL_ORCLATU WHERE ID_ESTADO = 1
+),
+base AS (
+  SELECT s.ID_SERVICIO, s.PLACA, s.FECHA_SERVICIO, s.KM_C...
+==========================================================================================
+SERVICIOS_SIN_PROGRAMACION | KM_SIN_PROGRAMACION
+------------------------------------------------------------------------------------------
+232 | 25361.3
+(1 filas)
+

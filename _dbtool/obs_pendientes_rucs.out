@@ -1,0 +1,11 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT sksr.RUC_EMPRESA,
+       (SELECT MAX(te.RAZON_SOCIAL) FROM TM_EMPRESA@DBL_ORCLATU te WHERE te.RUC=sksr.RUC_EMPRESA AND te.ID_ESTADO=1) OPERADOR,
+       COUNT(*) OBSERVACIONES_PENDIENTES
+FROM SI...
+==========================================================================================
+RUC_EMPRESA | OPERADOR | OBSERVACIONES_PENDIENTES
+------------------------------------------------------------------------------------------
+(0 filas)
+

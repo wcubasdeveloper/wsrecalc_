@@ -1,0 +1,28 @@
+Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+WITH authcard AS (
+  SELECT DISTINCT GPS.IMEI
+  FROM TM_EMPRESA@DBL_ORCLATU TE
+  JOIN TR_EMPRESA_RUTA@DBL_ORCLATU TER ON TER.RUC = TE.RUC AND TER.ID_ESTADO = 1
+  JOIN TM_VEHICULO@DBL_ORCLATU TV ON TV....
+==========================================================================================
+PLACA | IMEI_GPS | TRAMAS | RUTA_EJEMPLO | RUC_AUT | DIAGNOSTICO
+------------------------------------------------------------------------------------------
+BDL934 | 865413055541717 | 6888 | 1300 | <null> | NO_EN_TM*
+D7H912 | 353384836020900 | 5468 | 1337 | <null> | NO_EN_TM*
+F4F903 | 359706684180408 | 4984 | 1059 | <null> | NO_EN_TM*
+CTF220 | 863238071771531 | 2755 | 1050 | <null> | NO_EN_TM*
+D9U859 | 868166056362551 | 2142 | 1441 | <null> | NO_EN_TM*
+AYG840 | 865190070381648 | 2141 | 1167 | <null> | NO_EN_TM*
+F3J496 | 868166056387004 | 2140 | 1165 | <null> | NO_EN_TM*
+AJB820 | 868166059456657 | 2084 | 1440 | <null> | NO_EN_TM*
+AJH784 | 000007028970334 | 2068 | 1167 | <null> | NO_EN_TM*
+AFL923 | 353701090034832 | 2049 | 1162 | <null> | NO_EN_TM*
+A2C766 | 354017110242571 | 1916 | 1011 | <null> | NO_EN_TM*
+F7Q915 | 865413055728504 | 1204 | 1316 | <null> | NO_EN_TM*
+A7O714 | 352625693594903 | 879 | 1011 | <null> | NO_EN_TM*
+W3O094 | 359633101378276 | 278 | 1362 | <null> | NO_EN_TM*
+A6I706 | 867144060863741 | 14 | 1405 | <null> | NO_EN_TM*
+D7E551 | 353691846563475 | 1 | 1417 | <null> | NO_EN_TM*
+(16 filas)
+

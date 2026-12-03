@@ -1,0 +1,26 @@
+WITH b AS (
+  SELECT r.FECHA_SERVICIO, r.KM_COMERCIALES_APROBADO km, t.PAGO_POR_KM tarifa,
+         r.MONTO_COMERCIAL_APROBADO monto
+    FROM SICM_KM_SERVICIO_RECALC r
+    JOIN SICM_TARIFAS_KILOMETRAJE t
+      ON UPPER(TRIM(t.TIPO_TRANSPORTE)) = UPPER(TRIM(r.CARROCERIA_SUBSIDIO_REGISTRO))
+     AND t.ESTADO = 1
+   WHERE r.MONTO_COMERCIAL_APROBADO IS NOT NULL
+)
+SELECT CASE WHEN FECHA_SERVICIO <  TO_DATE('16/08/2026','DD/MM/YYYY') THEN '1. DU 006'
+            WHEN FECHA_SERVICIO <= TO_DATE('14/09/2026','DD/MM/YYYY') THEN '2. DU007 P1'
+            WHEN FECHA_SERVICIO <= TO_DATE('14/10/2026','DD/MM/YYYY') THEN '3. DU007 P2'
+            ELSE '4. DU007 P3' END                                     PERIODO,
+       COUNT(*)                                                        VIAJES,
+       SUM(CASE WHEN monto <> ROUND(monto, 2) THEN 1 ELSE 0 END)        MAS_DE_2_DEC,
+       SUM(CASE WHEN monto  = ROUND(km * tarifa, 4)
+                 AND monto <> ROUND(monto, 2) THEN 1 ELSE 0 END)        IGUAL_AL_PRODUCTO,
+       SUM(CASE WHEN monto  = ROUND(monto, 2)
+                 AND monto <> ROUND(km * tarifa, 2) THEN 1 ELSE 0 END)  REDOND_BANCARIO,
+       ROUND(SUM(ROUND(km * tarifa, 2) - monto), 2)                     DIF_SOLES
+  FROM b
+ GROUP BY CASE WHEN FECHA_SERVICIO <  TO_DATE('16/08/2026','DD/MM/YYYY') THEN '1. DU 006'
+               WHEN FECHA_SERVICIO <= TO_DATE('14/09/2026','DD/MM/YYYY') THEN '2. DU007 P1'
+               WHEN FECHA_SERVICIO <= TO_DATE('14/10/2026','DD/MM/YYYY') THEN '3. DU007 P2'
+               ELSE '4. DU007 P3' END
+ ORDER BY PERIODO

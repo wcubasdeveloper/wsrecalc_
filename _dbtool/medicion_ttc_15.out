@@ -1,0 +1,13 @@
+Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+WITH auth AS (
+  SELECT DISTINCT GPS.IMEI, TER.CODIGO_RUTA
+  FROM TM_EMPRESA@DBL_ORCLATU TE
+  JOIN TR_EMPRESA_RUTA@DBL_ORCLATU TER ON TER.RUC = TE.RUC AND TER.ID_ESTADO = 1
+  JOIN TM_VEHICULO@DBL_ORCL...
+==========================================================================================
+TOTAL_TRAMAS | OK | RUTA_MISMATCH | NO_AUTORIZADO | PLACAS_RUTA_MISMATCH | PLACAS_NO_AUTORIZADO
+------------------------------------------------------------------------------------------
+23995959 | 23521966 | 436982 | 37011 | 87 | 16
+(1 filas)
+

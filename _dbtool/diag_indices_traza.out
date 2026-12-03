@@ -1,0 +1,24 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT i.INDEX_NAME, i.UNIQUENESS, c.COLUMN_NAME, c.COLUMN_POSITION
+FROM USER_INDEXES i
+JOIN USER_IND_COLUMNS c ON c.INDEX_NAME = i.INDEX_NAME
+WHERE i.TABLE_NAME = 'SICM_KM_TRAZA_RECALC'
+ORDER BY i.IN...
+==========================================================================================
+INDEX_NAME | UNIQUENESS | COLUMN_NAME | COLUMN_POSITION
+------------------------------------------------------------------------------------------
+IDX_KM_TRAZA_PLACA_R | NONUNIQUE | PLACA | 1
+IDX_KM_TRAZA_PLACA_R | NONUNIQUE | FECHA_HORA | 2
+IDX_KM_TRZ_SERVICIO_R | NONUNIQUE | ID_SERVICIO | 1
+PK_SICM_KM_TRAZA_RECALC | UNIQUE | ID | 1
+(4 filas)
+
+==========================================================================================
+SELECT COUNT(*) FROM USER_TAB_COLUMNS WHERE TABLE_NAME='SICM_KM_TRAZA_RECALC' AND COLUMN_NAME='ID_SERVICIO'
+==========================================================================================
+COUNT(*)
+------------------------------------------------------------------------------------------
+1
+(1 filas)
+

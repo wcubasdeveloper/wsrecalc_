@@ -1,0 +1,9 @@
+SELECT p.partition_name, ROUND(s.bytes/1024/1024/1024,3) GB, p.num_rows, TO_CHAR(p.last_analyzed,'YYYY-MM-DD') ANALIZADO
+FROM USER_TAB_PARTITIONS p JOIN USER_SEGMENTS s ON s.segment_name=p.table_name AND s.partition_name=p.partition_name
+WHERE p.table_name='SICM_VEHICULO_TRANSMISIONES'
+ORDER BY s.bytes DESC
+FETCH FIRST 20 ROWS ONLY
+;;
+SELECT COUNT(*) TOTAL_PARTICIONES FROM USER_TAB_PARTITIONS WHERE table_name='SICM_VEHICULO_TRANSMISIONES'
+;;
+SELECT column_name, data_type, data_length FROM USER_TAB_COLUMNS WHERE table_name='SICM_VEHICULO_TRANSMISIONES' ORDER BY column_id

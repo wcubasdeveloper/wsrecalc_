@@ -1,0 +1,7 @@
+Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT TV.PLACA, TER.CODIGO_RUTA, GPS.IMEI,
+       (SELECT MAX(T.FECHA_HORA_TRACK) FROM SICM_VEHICULO_TRANSMISIONES T WHERE T.PLACA = TV.PLACA) AS ULTIMA_TRANSMISION
+FROM TM_EMPRESA@DBL_ORCLATU TE
+INN...
+==========================================================================================

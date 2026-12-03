@@ -1,0 +1,38 @@
+Prefiltrando 3 archivo(s) de D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\070-20121952140 hacia D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\070-20121952140_filtrado (ventana 2026-06-13..2026-07-02).
+
+-- huascar-1058.csv --
+  ... 2000000 filas leidas
+  ... 4000000 filas leidas
+  total:4086974 dentroVentana:2498375 descartadasFueraRango:1588599 otros(preservadas_sin_filtrar):0 -> 16 archivo(s) de salida.
+
+-- huascar-1286.csv --
+  ... 2000000 filas leidas
+  ... 4000000 filas leidas
+  ... 6000000 filas leidas
+  ... 8000000 filas leidas
+  ... 10000000 filas leidas
+  ... 12000000 filas leidas
+  ... 14000000 filas leidas
+  ... 16000000 filas leidas
+  ... 18000000 filas leidas
+  ... 20000000 filas leidas
+  ... 22000000 filas leidas
+  ... 24000000 filas leidas
+  ... 26000000 filas leidas
+  total:27021271 dentroVentana:17161661 descartadasFueraRango:9859610 otros(preservadas_sin_filtrar):0 -> 20 archivo(s) de salida.
+
+-- huascar-1302.csv --
+  ... 2000000 filas leidas
+  ... 4000000 filas leidas
+  ... 6000000 filas leidas
+  ... 8000000 filas leidas
+  ... 10000000 filas leidas
+  ... 12000000 filas leidas
+  ... 14000000 filas leidas
+  ... 16000000 filas leidas
+  ... 18000000 filas leidas
+  ... 20000000 filas leidas
+  ... 22000000 filas leidas
+  total:23838571 dentroVentana:15520956 descartadasFueraRango:8317615 otros(preservadas_sin_filtrar):0 -> 20 archivo(s) de salida.
+
+== FIN PREFILTRADO ==

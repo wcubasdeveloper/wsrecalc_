@@ -1,0 +1,49 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT TEXT FROM USER_VIEWS WHERE VIEW_NAME = 'V_SICM_KM_SERVICIO_RECALC'
+==========================================================================================
+TEXT
+------------------------------------------------------------------------------------------
+
+(1 filas)
+
+==========================================================================================
+SELECT COLUMN_NAME, DATA_TYPE FROM USER_TAB_COLUMNS WHERE TABLE_NAME = 'V_SICM_KM_SERVICIO_RECALC' ORDER BY COLUMN_ID
+==========================================================================================
+COLUMN_NAME | DATA_TYPE
+------------------------------------------------------------------------------------------
+ID_SERVICIO | NUMBER
+PLACA | VARCHAR2
+IMEI | VARCHAR2
+CODIGO_RUTA | VARCHAR2
+SENTIDO | VARCHAR2
+SENTIDO_ORIGINAL | VARCHAR2
+SENTIDO_CORREGIDO | NUMBER
+RUC_EMPRESA | VARCHAR2
+DNI_CONDUCTOR | VARCHAR2
+TSINITIALTRIP | NUMBER
+FECHA_SERVICIO | DATE
+HORA_INICIO | TIMESTAMP(6)
+HORA_FIN | TIMESTAMP(6)
+LARGO_RUTA_KM | NUMBER
+KM_COMERCIALES | NUMBER
+KM_TOTALES_HAVERSINE | NUMBER
+FRACCION_INICIO | NUMBER
+FRACCION_FIN | NUMBER
+RESULTADO_SERVICIO | VARCHAR2
+TRAMAS_TOTAL | NUMBER
+TRAMAS_EN_RUTA | NUMBER
+TRAMAS_FUERA_RUTA | NUMBER
+TRAMAS_DESCARTADAS | NUMBER
+PORCENTAJE_EN_RUTA | NUMBER
+ID_ESTADO | NUMBER
+MOTIVO_CIERRE | VARCHAR2
+FECHA_REGISTRO | TIMESTAMP(6)
+FLAG_ESTADO | VARCHAR2
+KM_ADICIONAL_APROBADO | NUMBER
+KM_RUTA_SENTIDO | NUMBER
+KM_COMERCIALES_APROBADO | NUMBER
+CARROCERIA_SUBSIDIO | VARCHAR2
+MOTIVO_RECHAZO | VARCHAR2
+(33 filas)
+

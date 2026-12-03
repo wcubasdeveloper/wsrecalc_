@@ -1,0 +1,5 @@
+DROP TABLE SICM_KM_TRAZA_RECALC_BKREASIG PURGE
+;;
+SELECT segment_name TABLA, ROUND(SUM(bytes)/1024/1024,1) MB
+FROM user_segments WHERE segment_name LIKE 'SICM_KM%BKREASIG'
+GROUP BY segment_name

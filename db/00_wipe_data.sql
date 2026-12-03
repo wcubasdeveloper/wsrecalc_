@@ -1,0 +1,12 @@
+-- ============================================================================
+-- LIMPIEZA DE DATA (ejecutar cuando se quiera reiniciar las pruebas)
+-- Borra TODO el detalle y la cabecera del proceso de KM comercial.
+-- Ejecutar ANTES de aplicar la constraint UNIQUE (02_post_wipe_constraint.sql).
+-- ============================================================================
+-- TRUNCATE TABLE SICM_KM_TRAZA;
+-- TRUNCATE TABLE SICM_KM_SERVICIO;
+
+-- Si las tablas tienen secuencias/identity y se desea reiniciar el contador,
+-- hacerlo aquí según el objeto real (ejemplo, ajustar nombre):
+-- ALTER SEQUENCE SEQ_SICM_KM_SERVICIO RESTART START WITH 1;
+-- ALTER SEQUENCE SEQ_SICM_KM_TRAZA    RESTART START WITH 1;

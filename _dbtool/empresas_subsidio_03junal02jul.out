@@ -1,0 +1,34 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+WITH universo AS (
+  SELECT t.RUC_EMPRESA RUC, MAX(t.NOMBRE_EMPRESA_TRANSPORTE) NOMBRE_TOKEN, MAX(t.OPERADOR_TECNOLOGICO) OPERADOR_TECNOLOGICO,
+         MAX(TO_CHAR(t.FECHA_VENCIMIENTO,'YYYY-MM-DD')) ...
+==========================================================================================
+CATEGORIA | EMPRESAS | KM_TOTAL
+------------------------------------------------------------------------------------------
+NUNCA_TRANSMITIO | 60 | 0
+SE_ACOGIO_AL_SUBSIDIO | 160 | 25559013.15
+TRANSMITIO_PERO_0_KM | 1 | 0
+(3 filas)
+
+==========================================================================================
+SELECT COUNT(*) EMPRESAS_PADRON_HABILITADAS FROM (
+  SELECT t.RUC_EMPRESA
+  FROM GPS_EMP_TRANSPORTE_TOKEN t
+  WHERE t.ID_ESTADO = 1 AND (t.FECHA_VENCIMIENTO IS NULL OR t.FECHA_VENCIMIENTO >= SYSDATE)
+...
+==========================================================================================
+EMPRESAS_PADRON_HABILITADAS
+------------------------------------------------------------------------------------------
+221
+(1 filas)
+
+==========================================================================================
+SELECT COUNT(DISTINCT RUC_EMPRESA) EMPRESAS_CON_KM_APROBADO FROM SICM_KM_SERVICIO_RECALC
+WHERE FECHA_SERVICIO BETWEEN DATE '2026-06-03' AND DATE '2026-07-02' AND KM_COMERCIALES > 0
+==========================================================================================
+EMPRESAS_CON_KM_APROBADO
+------------------------------------------------------------------------------------------
+160
+(1 filas)
+

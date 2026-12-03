@@ -1,0 +1,18 @@
+{
+  "profiles": {
+    "Presentation.WebSocket": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:8070",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"//,
+        //"Redis__ConnectionString": "localhost:6379,abortConnect=false",
+        //"Oracle__ConnectionString": "User Id=__USER__;Password=__PASSWORD__;Data Source=(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=__HOST__)(PORT=1521))(CONNECT_DATA=(SID=__SID__)));Pooling=true;Min Pool Size=1;Max Pool Size=50",
+        //"Batch__MaxBatchSize": "3",
+        //"Batch__MaxFlushInterval": "00:03:00.000",
+        //"LoggingOptions__FailureLogPath": "D:/LogTramasGPS/"
+      }
+    }
+  }
+}

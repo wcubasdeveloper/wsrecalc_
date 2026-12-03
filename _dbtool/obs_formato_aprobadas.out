@@ -1,0 +1,75 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT ID_OBSERVACION, USUARIO_RESOLUCION_DO, COMENTARIO_RESOLUCION_DO, KM_AJUSTADO, ID_MOTIVO_RECHAZO,
+       AREA_RESPONSABLE, FLAG_ESTADO, TO_CHAR(FECHA_RESOLUCION_DO,'YYYY-MM-DD HH24:MI') FECHA_RE...
+==========================================================================================
+ID_OBSERVACION | USUARIO_RESOLUCION_DO | COMENTARIO_RESOLUCION_DO | KM_AJUSTADO | ID_MOTIVO_RECHAZO | AREA_RESPONSABLE | FLAG_ESTADO | FECHA_RESOLUCION_DO
+------------------------------------------------------------------------------------------
+38041 | <null> | ACTUALIZACION AUTOMATICA | 0.07 | <null> | SISTEMA | APROBADO | 2026-07-10 20:17
+38037 | <null> | ACTUALIZACION AUTOMATICA | 0.06 | <null> | SISTEMA | APROBADO | 2026-07-10 19:04
+38036 | <null> | ACTUALIZACION AUTOMATICA | 0.03 | <null> | SISTEMA | APROBADO | 2026-07-10 19:02
+38031 | <null> | ACTUALIZACION AUTOMATICA | 0.88 | <null> | SISTEMA | APROBADO | 2026-07-10 18:48
+38029 | <null> | ACTUALIZACION AUTOMATICA | 0.37 | <null> | SISTEMA | APROBADO | 2026-07-10 18:29
+38023 | <null> | ACTUALIZACION AUTOMATICA | 1.21 | <null> | SISTEMA | APROBADO | 2026-07-10 18:22
+38020 | <null> | ACTUALIZACION AUTOMATICA | 0.26 | <null> | SISTEMA | APROBADO | 2026-07-10 18:19
+38005 | <null> | ACTUALIZACION AUTOMATICA | 1.2 | <null> | SISTEMA | APROBADO | 2026-07-10 17:58
+38002 | <null> | ACTUALIZACION AUTOMATICA | 1.22 | <null> | SISTEMA | APROBADO | 2026-07-10 17:53
+37993 | <null> | ACTUALIZACION AUTOMATICA | 1.16 | <null> | SISTEMA | APROBADO | 2026-07-10 17:45
+37995 | <null> | ACTUALIZACION AUTOMATICA | 0.21 | <null> | SISTEMA | APROBADO | 2026-07-10 17:45
+37986 | <null> | ACTUALIZACION AUTOMATICA | 1.16 | <null> | SISTEMA | APROBADO | 2026-07-10 17:34
+37984 | <null> | ACTUALIZACION AUTOMATICA | 0.4 | <null> | SISTEMA | APROBADO | 2026-07-10 17:31
+37981 | <null> | ACTUALIZACION AUTOMATICA | 0.3 | <null> | SISTEMA | APROBADO | 2026-07-10 17:31
+37979 | <null> | ACTUALIZACION AUTOMATICA | 0.27 | <null> | SISTEMA | APROBADO | 2026-07-10 17:31
+(15 filas)
+
+==========================================================================================
+SELECT DISTINCT USUARIO_RESOLUCION_DO FROM SICM_KM_OBSERVACION WHERE USUARIO_RESOLUCION_DO IS NOT NULL
+==========================================================================================
+USUARIO_RESOLUCION_DO
+------------------------------------------------------------------------------------------
+dsanchez
+ebarzola
+byalan
+cuzuriaga
+jcunya
+msequeiros
+cbarzola
+hruiz
+(8 filas)
+
+==========================================================================================
+SELECT COUNT(*) FROM SICM_KM_OBSERVACION WHERE FLAG_ESTADO='APROBADO'
+==========================================================================================
+COUNT(*)
+------------------------------------------------------------------------------------------
+1344
+(1 filas)
+
+==========================================================================================
+SELECT sksr.ID_SERVICIO, sksr.FLAG_ESTADO, sksr.KM_ADICIONAL_APROBADO, sksr.KM_COMERCIALES
+FROM SICM_KM_OBSERVACION sko
+JOIN SICM_KM_SERVICIO_RECALC sksr ON sksr.ID_SERVICIO = sko.ID_SERVICIO
+WHERE sk...
+==========================================================================================
+ID_SERVICIO | FLAG_ESTADO | KM_ADICIONAL_APROBADO | KM_COMERCIALES
+------------------------------------------------------------------------------------------
+155496 | CORREGIDO | 0.492 | 39.538
+402684 | CORREGIDO | 0.654 | 39.376
+18869157 | CORREGIDO | 0.054 | 25.946
+17654929 | CORREGIDO | 37.149 | 24.731
+6941113 | CORREGIDO | 4.032 | 38.478
+10418771 | CORREGIDO | 0.396 | 49.054
+722199 | CORREGIDO | 0.545 | 38.995
+6929059 | CORREGIDO | 2.562 | 39.278
+371 | CORREGIDO | 0.459 | 39.471
+7148832 | CORREGIDO | 0.008 | 0.442
+(10 filas)
+
+==========================================================================================
+SELECT column_name, data_type, data_length FROM USER_TAB_COLUMNS WHERE table_name='SICM_KM_OBSERVACION' AND column_name='USUARIO_RESOLUCION_DO'
+==========================================================================================
+COLUMN_NAME | DATA_TYPE | DATA_LENGTH
+------------------------------------------------------------------------------------------
+USUARIO_RESOLUCION_DO | VARCHAR2 | 100
+(1 filas)
+

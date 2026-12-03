@@ -1,0 +1,2 @@
+== RECALC-REPODOS env=DEV (10.100.104.87/ORCLATU) modo=cargar ==
+Conectado (solo lectura de padron/geometria/periodo1 + escritura SOLO en SICM_REPO2_*).

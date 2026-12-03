@@ -1,0 +1,76 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT column_name, data_type, data_length, nullable FROM USER_TAB_COLUMNS WHERE table_name='SICM_KM_OBSERVACION' ORDER BY column_id
+==========================================================================================
+COLUMN_NAME | DATA_TYPE | DATA_LENGTH | NULLABLE
+------------------------------------------------------------------------------------------
+ID_OBSERVACION | NUMBER | 22 | N
+ID_SERVICIO | NUMBER | 22 | N
+FECHA_OBSERVACION | DATE | 7 | N
+MOTIVO_OBSERVACION | VARCHAR2 | 4000 | N
+FLAG_ESTADO | VARCHAR2 | 20 | N
+FECHA_RESOLUCION_DO | DATE | 7 | Y
+COMENTARIO_RESOLUCION_DO | VARCHAR2 | 1000 | Y
+ID_ESTADO | NUMBER | 22 | N
+KM_AJUSTADO | NUMBER | 22 | N
+CARGO_VIAJE_OBSERVADO | NUMBER | 22 | N
+FECHA_CARGO_VIAJE | DATE | 7 | Y
+AREA_RESPONSABLE | VARCHAR2 | 20 | N
+FECHA_RESOLUCION_DIR | DATE | 7 | Y
+COMENTARIO_RESOLUCION_DIR | VARCHAR2 | 4000 | Y
+ID_MOTIVO_RECHAZO | NUMBER | 22 | Y
+USUARIO_CREACION_OBS | VARCHAR2 | 100 | Y
+USUARIO_RESOLUCION_DIR | VARCHAR2 | 100 | Y
+USUARIO_RESOLUCION_DO | VARCHAR2 | 100 | Y
+(18 filas)
+
+==========================================================================================
+SELECT column_name, data_type, data_length, nullable FROM USER_TAB_COLUMNS WHERE table_name='SICM_KM_TRAZA_CORREGIDA' ORDER BY column_id
+==========================================================================================
+COLUMN_NAME | DATA_TYPE | DATA_LENGTH | NULLABLE
+------------------------------------------------------------------------------------------
+ID_TRAZA_CORREGIDA | NUMBER | 22 | N
+ID_OBSERVACION | NUMBER | 22 | N
+LATITUD | NUMBER | 22 | N
+LONGITUD | NUMBER | 22 | N
+TIMESTAMP | TIMESTAMP(6) | 11 | N
+VELOCIDAD | NUMBER | 22 | Y
+SENTIDO | VARCHAR2 | 1 | Y
+(7 filas)
+
+==========================================================================================
+SELECT * FROM SICM_KM_OBSERVACION WHERE FLAG_ESTADO='PENDIENTE' AND ID_MOTIVO_RECHAZO IS NULL AND CARGO_VIAJE_OBSERVADO=1 AND ROWNUM <= 3
+==========================================================================================
+ID_OBSERVACION | ID_SERVICIO | FECHA_OBSERVACION | MOTIVO_OBSERVACION | FLAG_ESTADO | FECHA_RESOLUCION_DO | COMENTARIO_RESOLUCION_DO | ID_ESTADO | KM_AJUSTADO | CARGO_VIAJE_OBSERVADO | FECHA_CARGO_VIAJE | AREA_RESPONSABLE | FECHA_RESOLUCION_DIR | COMENTARIO_RESOLUCION_DIR | ID_MOTIVO_RECHAZO | USUARIO_CREACION_OBS | USUARIO_RESOLUCION_DIR | USUARIO_RESOLUCION_DO
+------------------------------------------------------------------------------------------
+81 | 14677626 | 2/07/2026 10:51:57 | Se tiene la observación que la diferencia entre los km ruta sentido y los km recorridos es de 4.235 Km | PENDIENTE | <null> | <null> | 1 | 0 | 1 | 4/07/2026 11:02:20 | DO | <null> | <null> | <null> | EMPRESA DE TRANSPORTES URBANO LINEA 4 S.A. | <null> | <null>
+41 | 13644208 | 1/07/2026 16:18:49 | El Kilometraje Aprobado es menor al kilometraje que realizamos | PENDIENTE | <null> | <null> | 1 | 0 | 1 | 1/07/2026 16:48:17 | DO | <null> | <null> | <null> | EMPRESA DE TRANSPORTES URBANO LINEA 4 S.A. | <null> | <null>
+241 | 11238935 | 2/07/2026 16:01:23 | Bus inicio servicio desde las 05:12 am , se adjunta sustento de proveedor  ABEXA, se tiende datos de traking GPS | PENDIENTE | <null> | <null> | 1 | 0 | 1 | 3/07/2026 07:18:28 | DO | <null> | <null> | <null> | EMP.DE TRANSPORTES Y MULTISERVICIOS IMPORTADORA Y EXPORTADORA SAN FRANCISCO DE ASIS DE LOS OLIVOS SA | <null> | <null>
+(3 filas)
+
+==========================================================================================
+SELECT DISTINCT FLAG_ESTADO FROM SICM_KM_OBSERVACION
+==========================================================================================
+FLAG_ESTADO
+------------------------------------------------------------------------------------------
+PENDIENTE
+APROBADO
+(2 filas)
+
+==========================================================================================
+SELECT ID_MOTIVO_RECHAZO, COUNT(*) FROM SICM_KM_OBSERVACION GROUP BY ID_MOTIVO_RECHAZO
+==========================================================================================
+ID_MOTIVO_RECHAZO | COUNT(*)
+------------------------------------------------------------------------------------------
+1 | 1
+<null> | 5986
+3 | 21
+(3 filas)
+
+==========================================================================================
+SELECT table_name FROM USER_TABLES WHERE table_name LIKE '%MOTIVO%RECHAZO%' OR table_name LIKE '%MOTIVO_OBS%'
+==========================================================================================
+TABLE_NAME
+------------------------------------------------------------------------------------------
+(0 filas)
+

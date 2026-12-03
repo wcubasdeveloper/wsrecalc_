@@ -1,0 +1,85 @@
+﻿Data Source: DEV (10.100.104.87/ORCLATU)
+==========================================================================================
+SELECT segment_name, segment_type, ROUND(SUM(bytes)/1024/1024/1024,3) GB, ROUND(SUM(bytes)/1024/1024,1) MB
+FROM USER_SEGMENTS
+WHERE segment_type IN ('TABLE','TABLE PARTITION')
+GROUP BY segment_name, s...
+==========================================================================================
+SEGMENT_NAME | SEGMENT_TYPE | GB | MB
+------------------------------------------------------------------------------------------
+SICM_VEHICULO_TRANSMISIONES | TABLE PARTITION | 19.991 | 20471
+TH_TICKET_CONSECIONARIO | TABLE | 1.853 | 1897
+GPS_UNIDAD_TRACK | TABLE | 1.75 | 1792
+SICM_KM_TRAZA_RECALC | TABLE | 0.686 | 702
+SICM_BITACORA_CONEXION | TABLE PARTITION | 0.578 | 592
+TT_DATA_OCTU_1_15 | TABLE | 0.391 | 400
+SICM_HEADWAY_EVENTO_DETALLE | TABLE | 0.125 | 128
+TRACK_GPS_API_UTI | TABLE PARTITION | 0.109 | 112
+GPS_ALERTA_PARADA | TABLE | 0.053 | 54
+GPS_TM_ALERTA | TABLE | 0.035 | 36
+TMP_TM_VEHICULO | TABLE | 0.035 | 36
+SICM_BITACORA_TRANSMISION | TABLE | 0.023 | 24
+SICM_HEADWAY_EVENTO | TABLE | 0.021 | 21
+TMP_TM_TARJETA_CIRCULACION | TABLE | 0.02 | 20
+TM_TICKET_SUBSIDIO | TABLE | 0.02 | 20
+TM_RECORRIDO | TABLE | 0.017 | 17
+SICM_VEHICULO_MONITOREO_HIST | TABLE | 0.015 | 15
+SICM_VIAJE_CHECKPOINT | TABLE | 0.01 | 10
+SICM_VIAJE | TABLE | 0.008 | 8
+GPS_TRAMAS_AERODIRECTO | TABLE PARTITION | 0.008 | 8
+MV_PADRON_OPERADORES | TABLE | 0.007 | 7
+SICM_RECEPCION_RESUMEN | TABLE | 0.005 | 5
+MV_VEHICULOS_AUTORIZADOS_SSTR | TABLE | 0.005 | 5
+TM_SOAT_AFOCAT_CITV | TABLE | 0.004 | 4
+SICM_LICENCIAS | TABLE | 0.004 | 4
+SICM_KM_SERVICIO_RECALC | TABLE | 0.004 | 4
+SICM_PAPELETAS | TABLE | 0.004 | 4
+TM_UNIDAD | TABLE | 0.004 | 4
+TH_TRACKUNIDAD | TABLE | 0.003 | 3
+TM_SUBSIDIO | TABLE | 0.003 | 3
+TMP_TM_EMPRESA | TABLE | 0.003 | 3
+SICM_ALERTA_OPERACIONAL | TABLE | 0.003 | 3
+TMP_TR_EMPRESA_RUTA | TABLE | 0.002 | 2
+SICM_CONSULTA_ERRORES | TABLE | 0.002 | 2
+SICM_VEHICULO_MONITOREO | TABLE | 0.002 | 2
+SICM_CITV | TABLE | 0.002 | 2
+SICM_PARADERO | TABLE | 0.002 | 2
+SICM_UNIDAD_GPS | TABLE | 0.001 | 0.8
+SICM_HEARTBEAT | TABLE | 0.001 | 0.6
+SICM_UNIDAD_GPS_HST | TABLE | 0 | 0.5
+(40 filas)
+
+==========================================================================================
+SELECT segment_type, ROUND(SUM(bytes)/1024/1024/1024,3) GB, COUNT(*) SEGMENTOS
+FROM USER_SEGMENTS
+GROUP BY segment_type
+ORDER BY SUM(bytes) DESC
+==========================================================================================
+SEGMENT_TYPE | GB | SEGMENTOS
+------------------------------------------------------------------------------------------
+TABLE PARTITION | 20.687 | 323
+INDEX PARTITION | 7.106 | 308
+TABLE | 5.126 | 146
+INDEX | 3.49 | 194
+LOBSEGMENT | 0.009 | 10
+LOBINDEX | 0.001 | 10
+(6 filas)
+
+==========================================================================================
+SELECT ROUND(SUM(bytes)/1024/1024/1024,3) GB_TOTAL_ESQUEMA FROM USER_SEGMENTS
+==========================================================================================
+GB_TOTAL_ESQUEMA
+------------------------------------------------------------------------------------------
+36.418
+(1 filas)
+
+==========================================================================================
+SELECT tablespace_name, ROUND(SUM(bytes)/1024/1024/1024,3) GB_USADO
+FROM USER_SEGMENTS
+GROUP BY tablespace_name
+==========================================================================================
+TABLESPACE_NAME | GB_USADO
+------------------------------------------------------------------------------------------
+USERS | 36.418
+(1 filas)
+

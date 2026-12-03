@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Verificación de Observaciones - En vivo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root {
+    --surface: #fcfcfb; --page: #f5f5f3; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
+    --border: rgba(11,11,11,0.12); --good: #0ca30c; --bad: #d03b3b; --warn: #b06d00; --accent: #2a78d6;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--page); color:var(--ink); font-size:14px; }
+  header { background:#101820; color:#fff; padding:14px 20px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  header .sub { color:#9aa5b1; font-size:12px; }
+  .layout { display:grid; grid-template-columns: 360px 1fr; height: calc(100vh - 56px); }
+  .panel { overflow-y:auto; border-right:1px solid var(--border); background:var(--surface); padding:16px; }
+  .search-row { display:flex; gap:8px; margin-bottom:14px; }
+  input[type=text] { flex:1; padding:8px 10px; border:1px solid var(--border); border-radius:6px; font-size:14px; }
+  button { background:var(--accent); color:#fff; border:none; padding:8px 14px; border-radius:6px; cursor:pointer; font-size:13px; font-weight:600; display:inline-flex; align-items:center; gap:7px; }
+  button:hover:not(:disabled) { opacity:.9; }
+  button:disabled { opacity:.55; cursor:default; }
+  button.secondary { background:#ecebe6; color:var(--ink); }
+  select { padding:6px 8px; border-radius:6px; border:1px solid var(--border); font-size:12px; }
+  .obs-card { border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-bottom:8px; cursor:pointer; background:#fff; position:relative; }
+  .obs-card:hover { border-color: var(--accent); }
+  .obs-card.selected { border-color: var(--accent); background:#eef4fc; }
+  .obs-card.loading { opacity:.55; pointer-events:none; }
+  .obs-card .row1 { display:flex; justify-content:space-between; font-size:12px; color:var(--ink2); }
+  .obs-card .motivo { font-size:12.5px; margin-top:4px; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:700; margin-left:6px; }
+  .tag.pendiente { background:#fdeecb; color:#8a5a00; }
+  .tag.aprobado { background:#dcf5dc; color:#1c5c1c; }
+  #map { height:100%; width:100%; }
+  .map-wrap { position:relative; }
+  .info-box { position:absolute; top:10px; right:10px; z-index:1000; background:#fff; border:1px solid var(--border); border-radius:10px;
+    padding:14px 16px; width:320px; max-height: calc(100% - 20px); overflow-y:auto; box-shadow: 0 4px 18px rgba(0,0,0,.15); }
+  .info-box h3 { margin:0 0 8px; font-size:14px; }
+  .kv { display:flex; justify-content:space-between; padding:3px 0; font-size:12.5px; border-bottom:1px solid #f0efec; }
+  .kv b { font-variant-numeric: tabular-nums; }
+  .layers-box { position:absolute; bottom:10px; left:10px; z-index:1000; background:#fff; border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-size:12px; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+  .layers-box .titulo { font-weight:700; font-size:11px; text-transform:uppercase; color:var(--muted); margin-bottom:6px; letter-spacing:.02em; }
+  .layers-box label { display:flex; align-items:center; gap:7px; margin:4px 0; cursor:pointer; }
+  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; flex:none; }
+  .upload-box { margin-top:14px; border:2px dashed var(--border); border-radius:8px; padding:12px; text-align:center; }
+  .upload-box input { margin-top:8px; }
+  .result-box { margin-top:14px; border-radius:8px; padding:12px 14px; }
+  .result-box.aprobar { background:#e9f9e9; border:1px solid #b7e6b7; }
+  .result-box.rechazar { background:#fdeeee; border:1px solid #f0bcbc; }
+  .result-box h4 { margin:0 0 8px; font-size:13.5px; }
+  .badge-metodo { display:inline-block; padding:2px 8px; border-radius:6px; background:#eee; font-size:11px; font-weight:600; margin-bottom:8px; }
+  .placeholder { color:var(--muted); text-align:center; padding:60px 20px; font-size:13px; }
+  .format-note { font-size:11px; color:var(--muted); margin-top:6px; line-height:1.5; }
+  .errors { background:#fdeeee; border:1px solid #f0bcbc; border-radius:6px; padding:8px 10px; font-size:11.5px; margin-top:8px; max-height:120px; overflow-y:auto; }
+  .spinner { width:14px; height:14px; border:2px solid rgba(255,255,255,.4); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; }
+  .spinner.dark { border:2px solid rgba(11,11,11,.15); border-top-color: var(--accent); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .map-loading { position:absolute; inset:0; z-index:1500; background:rgba(255,255,255,.65); display:none; align-items:center; justify-content:center; flex-direction:column; gap:10px; }
+  .map-loading.show { display:flex; }
+  .map-loading .spinner { width:28px; height:28px; border-width:3px; }
+  .map-loading span { font-size:12.5px; color:var(--ink2); font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔎 Verificación de Observaciones — en vivo con el operador</h1>
+  <span class="sub">Motor: mismas reglas que _recalc (buffer 1km + desvíos 500m, SALTO_DISTANCIA, VELOCIDAD_CERO, REENTRADA, comparación de ventana de tiempo)</span>
+  <span style="margin-left:auto"></span>
+  <label style="color:#9aa5b1;font-size:12px">Ambiente:
+    <select id="envSelect">
+      <option value="dev">DEV</option>
+      <option value="prod">PROD</option>
+    </select>
+  </label>
+</header>
+
+<div class="layout">
+  <div class="panel">
+    <div class="search-row">
+      <input type="text" id="placaInput" placeholder="Placa (ej. F2L893)" onkeydown="if(event.key==='Enter') buscarPlaca()" />
+      <button id="btnBuscar" onclick="buscarPlaca()">Buscar</button>
+    </div>
+    <div id="listaObs"></div>
+  </div>
+
+  <div class="map-wrap">
+    <div id="map"></div>
+    <div class="map-loading" id="mapLoading"><div class="spinner dark"></div><span>Cargando mapa…</span></div>
+    <div class="layers-box" id="layersBox" style="display:none">
+      <div class="titulo">Capas</div>
+      <label><span class="dot" style="background:#2a78d6"></span><input type="checkbox" data-layer="ruta" checked onchange="toggleLayer(this)"> Ruta autorizada</label>
+      <label><span class="dot" style="background:#ff8c00"></span><input type="checkbox" data-layer="buffer" checked onchange="toggleLayer(this)"> Buffer 1km</label>
+      <label><span class="dot" style="background:#4a3aa7"></span><input type="checkbox" data-layer="desvios" checked onchange="toggleLayer(this)"> Desvíos autorizados</label>
+      <label><span class="dot" style="background:#0ca30c"></span><input type="checkbox" data-layer="oficial" checked onchange="toggleLayer(this)"> Oficial (sistema)</label>
+      <label><span class="dot" style="background:#eb6834"></span><input type="checkbox" data-layer="csv" checked onchange="toggleLayer(this)"> CSV (empresa)</label>
+      <div class="titulo" style="margin-top:8px">Mapa</div>
+      <label><input type="checkbox" id="chkMapaOscuro" onchange="toggleMapaOscuro(this)"> 🌙 Mapa oscuro</label>
+    </div>
+    <div class="info-box" id="infoBox">
+      <div class="placeholder">Busca una placa a la izquierda y selecciona una observación para ver el mapa.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+let map;
+let obsActual = null;
+let tileLayer;
+const capas = {}; // nombre -> L.layerGroup
+
+const TILES_CLARO = { url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', attribution: '&copy; OpenStreetMap' };
+const TILES_OSCURO = { url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', attribution: '&copy; OpenStreetMap &copy; CARTO' };
+
+function initMap() {
+  map = L.map('map').setView([-12.05, -77.03], 11);
+  tileLayer = L.tileLayer(TILES_CLARO.url, { attribution: TILES_CLARO.attribution }).addTo(map);
+  ['ruta','buffer','desvios','oficial','csv'].forEach(n => { capas[n] = L.layerGroup().addTo(map); });
+}
+initMap();
+
+function toggleMapaOscuro(chk) {
+  const t = chk.checked ? TILES_OSCURO : TILES_CLARO;
+  map.removeLayer(tileLayer);
+  tileLayer = L.tileLayer(t.url, { attribution: t.attribution }).addTo(map);
+  tileLayer.bringToBack();
+}
+
+function toggleLayer(chk) {
+  const nombre = chk.dataset.layer;
+  if (chk.checked) map.addLayer(capas[nombre]); else map.removeLayer(capas[nombre]);
+}
+
+function env() { return document.getElementById('envSelect').value; }
+function fmt(n, d=2) { if (n===null||n===undefined) return '—'; return Number(n).toLocaleString('es-PE', {minimumFractionDigits:d, maximumFractionDigits:d}); }
+
+function setBotonCargando(btn, cargando, textoNormal) {
+  btn.disabled = cargando;
+  btn.innerHTML = cargando ? `<span class="spinner"></span> Cargando…` : textoNormal;
+}
+
+async function buscarPlaca() {
+  const placa = document.getElementById('placaInput').value.trim();
+  if (!placa) return;
+  const btn = document.getElementById('btnBuscar');
+  setBotonCargando(btn, true, 'Buscar');
+  const cont = document.getElementById('listaObs');
+  cont.innerHTML = '<div class="placeholder"><span class="spinner dark" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>Buscando…</div>';
+  try {
+    const res = await fetch(`/api/placa/${encodeURIComponent(placa)}/observaciones?env=${env()}`);
+    const data = await res.json();
+    if (!data.length) { cont.innerHTML = '<div class="placeholder">Sin observaciones para esa placa.</div>'; return; }
+    cont.innerHTML = data.map(o => `
+      <div class="obs-card" id="card-${o.idObservacion}" onclick="seleccionar(${o.idObservacion})">
+        <div class="row1"><span>Obs #${o.idObservacion}</span><span>${o.fechaServicio}</span></div>
+        <div style="font-size:12.5px;margin-top:2px"><b>${o.codigoRuta}</b> · ${o.sentido} · km ruta ${fmt(o.kmRutaSentido,1)} · aprobado ${fmt(o.kmAprobado,2)}
+          <span class="tag ${o.flagEstado==='APROBADO'?'aprobado':'pendiente'}">${o.flagEstado}</span>
+        </div>
+        <div class="motivo">${o.motivoObservacion || ''}</div>
+        <div style="font-size:11px;color:#898781;margin-top:4px">${o.puntosCsvCargados} puntos CSV ya cargados</div>
+      </div>`).join('');
+  } catch (e) {
+    cont.innerHTML = `<div class="placeholder">Error buscando la placa: ${e.message}</div>`;
+  } finally {
+    setBotonCargando(btn, false, 'Buscar');
+  }
+}
+
+async function seleccionar(id) {
+  document.querySelectorAll('.obs-card').forEach(el => el.classList.remove('selected'));
+  const card = document.getElementById(`card-${id}`);
+  card?.classList.add('selected');
+  card?.classList.add('loading');
+  document.getElementById('mapLoading').classList.add('show');
+  document.getElementById('layersBox').style.display = 'none';
+  try {
+    const res = await fetch(`/api/observacion/${id}/detalle?env=${env()}`);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    obsActual = data;
+    dibujarMapa(data);
+    dibujarInfo(data);
+    document.getElementById('layersBox').style.display = 'block';
+  } catch (e) {
+    document.getElementById('infoBox').innerHTML = `<div class="placeholder">Error cargando la observación: ${e.message}</div>`;
+  } finally {
+    card?.classList.remove('loading');
+    document.getElementById('mapLoading').classList.remove('show');
+  }
+}
+
+function dibujarMapa(d) {
+  Object.values(capas).forEach(c => c.clearLayers());
+  const bounds = [];
+
+  d.rutaPuntos.forEach(p => {
+    L.circleMarker([p.lat, p.lon], { radius:2, color:'#2a78d6', fillColor:'#2a78d6', fillOpacity:.6, weight:1 }).addTo(capas.ruta);
+    bounds.push([p.lat, p.lon]);
+  });
+  d.rutaPuntos.filter((_,i)=>i%8===0).forEach(p => {
+    L.circle([p.lat, p.lon], { radius:1000, color:'#ff8c00', fillColor:'#ff8c00', fillOpacity:.05, weight:1.5, opacity:.65 }).addTo(capas.buffer);
+  });
+  d.desviosPuntos.forEach(p => {
+    L.circleMarker([p.lat, p.lon], { radius:2.5, color:'#4a3aa7', fillColor:'#4a3aa7', fillOpacity:.7, weight:1 }).addTo(capas.desvios);
+    bounds.push([p.lat, p.lon]);
+  });
+  (d.oficialPuntos||[]).forEach(p => {
+    const color = p.contabilizado ? '#0ca30c' : '#999';
+    L.circleMarker([p.lat, p.lon], { radius:3, color, fillColor:color, fillOpacity:.8, weight:1 })
+      .bindPopup(`Oficial · ${new Date(p.ts).toLocaleString('es-PE')}<br>Vel: ${p.vel} km/h<br>${p.contabilizado ? 'Contabilizado' : 'Motivo: '+(p.motivo||'-')}`)
+      .addTo(capas.oficial);
+    bounds.push([p.lat, p.lon]);
+  });
+  pintarCsv(d.csvPuntos, bounds);
+  if (bounds.length) map.fitBounds(bounds, { padding:[20,20] });
+}
+
+function pintarCsv(puntos, bounds) {
+  capas.csv.clearLayers();
+  if (!puntos) return;
+  puntos.forEach(p => {
+    const contab = p.motivo === '-';
+    const color = contab ? '#eb6834' : '#d03b3b';
+    L.circleMarker([p.lat, p.lon], { radius:3, color, fillColor:color, fillOpacity:.8, weight:1 })
+      .bindPopup(`CSV · ${new Date(p.ts).toLocaleString('es-PE')}<br>Vel: ${p.vel} km/h<br>Dist. corredor: ${p.dist_m} m (${p.origen})<br>${contab ? 'Contabilizado +'+p.hav_km+' km' : 'Descartado: '+p.motivo}`)
+      .addTo(capas.csv);
+    if (bounds) bounds.push([p.lat, p.lon]);
+  });
+}
+
+function dibujarInfo(d) {
+  const box = document.getElementById('infoBox');
+  box.innerHTML = `
+    <h3>Obs #${d.idObservacion} — ${d.placa}</h3>
+    <div class="kv"><span>Ruta / Sentido</span><b>${d.codigoRuta} / ${d.sentido}</b></div>
+    <div class="kv"><span>Fecha servicio</span><b>${d.fechaServicio}</b></div>
+    <div class="kv"><span>Carrocería</span><b>${d.carroceria}</b></div>
+    <div class="kv"><span>KM ruta (ficha técnica)</span><b>${fmt(d.kmRutaSentido,2)}</b></div>
+    <div class="kv"><span>KM ya aprobado</span><b>${fmt(d.kmAprobado,2)}</b></div>
+    <div class="kv"><span>Estado</span><b>${d.flagEstado}</b></div>
+    <p style="font-size:12px;color:var(--ink2);margin:8px 0 0">${d.motivoObs||''}</p>
+    <div id="resultadoCsv"></div>
+    <div class="upload-box">
+      <b style="font-size:12.5px">Subir CSV nuevo para verificar en vivo</b>
+      <div class="format-note">Formato: CSV con columnas <code>LATITUD,LONGITUD,TIMESTAMP,VELOCIDAD</code> (encabezado opcional). Fecha: <code>YYYY-MM-DD HH:MM:SS</code>.</div>
+      <input type="file" id="csvFile" accept=".csv,.txt" />
+      <div><button id="btnVerificar" style="margin-top:8px" onclick="subirCsv()">Verificar CSV</button></div>
+      <div id="erroresParseo"></div>
+    </div>
+  `;
+  if (d.csvResultado) mostrarResultado(d.csvResultado, true);
+  else document.getElementById('resultadoCsv').innerHTML = '<p style="font-size:12px;color:var(--muted);margin-top:10px">Esta observación no tiene CSV cargado en el sistema todavía.</p>';
+}
+
+function mostrarResultado(r, esExistente) {
+  const cont = document.getElementById('resultadoCsv');
+  const aprueba = r.ajuste.veredicto === 'SUGIERE_APROBAR_AUMENTO';
+  cont.innerHTML = `
+    <div class="result-box ${aprueba ? 'aprobar' : 'rechazar'}">
+      <h4>${esExistente ? 'CSV ya cargado en el sistema' : 'Resultado del CSV subido'} — ${aprueba ? '✅ Sugiere aprobar aumento' : '❌ Sin sustento suficiente'}</h4>
+      <span class="badge-metodo">${r.ajuste.metodo === 'COMPARAR_TOTALES' ? 'Re-transmisión (compara totales)' : 'Complemento de tramo faltante (suma)'}</span>
+      <div class="kv"><span>Puntos CSV</span><b>${r.cantPuntos}</b></div>
+      <div class="kv"><span title="Qué tanto coincide el horario del CSV con el horario del viaje que ya estaba registrado en el sistema">% de horario que ya estaba registrado</span><b>${r.ajuste.pctSolapamiento}%</b></div>
+      <div class="kv"><span>KM crudo (sin filtrar)</span><b>${fmt(r.kmIngenuo)}</b></div>
+      <div class="kv"><span>KM validado (con reglas)</span><b>${fmt(r.kmValidadoBruto)}</b></div>
+      <div class="kv"><span>% puntos dentro del corredor/desvío</span><b>${r.pctPuntosDentro}%</b></div>
+      <div class="kv"><span>Saltos de distancia (>1km)</span><b>${r.cantSaltos}</b></div>
+      <div class="kv"><span><b>KM de ajuste sugerido</b></span><b style="font-size:15px">${fmt(r.ajuste.kmAjustado)}</b></div>
+    </div>
+  `;
+}
+
+async function subirCsv() {
+  const fileInput = document.getElementById('csvFile');
+  if (!obsActual || !fileInput.files.length) { alert('Selecciona un archivo CSV primero.'); return; }
+  const btn = document.getElementById('btnVerificar');
+  setBotonCargando(btn, true, 'Verificar CSV');
+  try {
+    const fd = new FormData();
+    fd.append('csv', fileInput.files[0]);
+    const res = await fetch(`/api/observacion/${obsActual.idObservacion}/verificar-csv?env=${env()}`, { method:'POST', body: fd });
+    const data = await res.json();
+    if (!res.ok) { alert('Error: ' + (data.error || 'no se pudo procesar el CSV')); return; }
+    mostrarResultado(data, false);
+    const errBox = document.getElementById('erroresParseo');
+    if (data.erroresParseo && data.erroresParseo.length) {
+      errBox.innerHTML = `<div class="errors"><b>${data.erroresParseo.length} filas con error de formato:</b><br>${data.erroresParseo.slice(0,20).join('<br>')}</div>`;
+    } else { errBox.innerHTML = ''; }
+    const bounds = [];
+    (obsActual.oficialPuntos||[]).forEach(p => bounds.push([p.lat,p.lon]));
+    pintarCsv(data.csvPuntos, bounds);
+    if (bounds.length) map.fitBounds(bounds, { padding:[20,20] });
+  } catch (e) {
+    alert('Error verificando el CSV: ' + e.message);
+  } finally {
+    setBotonCargando(btn, false, 'Verificar CSV');
+  }
+}
+</script>
+</body>
+</html>

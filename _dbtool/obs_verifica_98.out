@@ -1,0 +1,21 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT COUNT(*) TOTAL, ROUND(SUM(KM_AJUSTADO),2) KM_TOTAL
+FROM SICM_KM_OBSERVACION
+WHERE COMENTARIO_RESOLUCION_DO LIKE '%SALTO_DISTANCIA, VELOCIDAD_CERO) sobre CSV cargada.%'
+==========================================================================================
+TOTAL | KM_TOTAL
+------------------------------------------------------------------------------------------
+2036 | 23506.9
+(1 filas)
+
+==========================================================================================
+SELECT COUNT(*) PENDIENTES_QUE_QUEDAN FROM SICM_KM_OBSERVACION sko
+INNER JOIN SICM_KM_SERVICIO_RECALC sksr ON SKO.ID_SERVICIO = SKSR.ID_SERVICIO
+    AND sksr.FECHA_SERVICIO <= TO_DATE('02/07/2026', 'D...
+==========================================================================================
+PENDIENTES_QUE_QUEDAN
+------------------------------------------------------------------------------------------
+323
+(1 filas)
+

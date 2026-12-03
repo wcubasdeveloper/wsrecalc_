@@ -1,0 +1,11 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT /*+ INDEX(s IDX_KM_SERV_FECHA_R) USE_HASH(po) USE_HASH(ter) USE_HASH(tv) NO_NLJ_BATCHING(po) NO_NLJ_BATCHING(tv) */
+    COUNT(*) TOTAL_FILAS, COUNT(DISTINCT s.ID_SERVICIO) SERVICIOS_UNICOS
+FROM...
+==========================================================================================
+TOTAL_FILAS | SERVICIOS_UNICOS
+------------------------------------------------------------------------------------------
+944668 | 943445
+(1 filas)
+

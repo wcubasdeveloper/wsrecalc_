@@ -1,0 +1,9 @@
+﻿import os, oracledb, csv
+c = oracledb.connect(user="SISSUBSIDIO", password=os.environ["ORA_PWD"], dsn=oracledb.makedsn("172.18.0.156", 1521, sid="ORCL")).cursor()
+B = os.path.dirname(os.path.abspath(__file__))
+c.execute("""SELECT DR.ID_DESVIO_RUTA, DR.FECHA_INICIO, DR.FECHA_FIN, COUNT(*) FROM TM_DESVIO_RUTA@DBL_ORCLATU DR JOIN TM_DESVIO_RUTA_COORDENADA@DBL_ORCLATU C ON C.ID_DESVIO_RUTA=DR.ID_DESVIO_RUTA AND C.ESTADO_VERSION='A'
+  WHERE DR.CODIGO_RUTA='1219-SX' AND DR.ESTADO_REGISTRO='1' GROUP BY DR.ID_DESVIO_RUTA, DR.FECHA_INICIO, DR.FECHA_FIN"""); print(c.fetchall())
+c.execute("""SELECT DISTINCT DR.ID_DESVIO_RUTA, C.CODIGO_SENTIDO, C.LATITUD, C.LONGITUD FROM TM_DESVIO_RUTA@DBL_ORCLATU DR
+  JOIN TM_DESVIO_RUTA_COORDENADA@DBL_ORCLATU C ON C.ID_DESVIO_RUTA = DR.ID_DESVIO_RUTA AND C.ESTADO_VERSION='A'
+  WHERE DR.CODIGO_RUTA='1219-SX' AND DR.ESTADO_REGISTRO='1' AND TRUNC(DR.FECHA_INICIO) <= DATE '2026-10-14' AND (DR.FECHA_FIN IS NULL OR TRUNC(DR.FECHA_FIN) >= DATE '2026-08-16')""")
+rows = c.fetchall(); w = csv.writer(open(os.path.join(B, "desvioSX.csv"), "w", newline="")); w.writerow(["ID","SENTIDO","LAT","LON"]); w.writerows(rows); print("desvio SX", len(rows))

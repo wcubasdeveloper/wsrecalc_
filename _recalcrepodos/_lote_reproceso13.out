@@ -1,0 +1,159 @@
+== RECALC-REPODOS env=PROD (172.18.0.156/ORCL) modo=lote ==
+Conectado (solo lectura de padron/geometria/periodo1 + escritura SOLO en SICM_REPO2_*).
+Empresas a procesar: 33 (carpeta base: D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS).
+
+=== 003-20609184834 (1 archivo(s)) ===
+  RECHAZADO: ningun archivo de esta empresa cumple el formato minimo -- no se procesa nada.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\003-20609184834
+
+=== 004-20101285449 (1 archivo(s)) ===
+  RECHAZADO: ningun archivo de esta empresa cumple el formato minimo -- no se procesa nada.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\004-20101285449
+
+=== 006-20195876496 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 012-20610055631 (5 archivo(s)) ===
+  1 de 5 archivo(s) NO cumplen el formato minimo -- se descartan (no se procesan), pero se sigue con los 4 restantes.
+  Procesando archivo(s) valido(s)...
+  -- CONSORCIO MOVIL EXPRESS S.A.C._01_07_2026_1173_59_Unidades-Seleccionadas.csv --
+CSV ya parseado (validacion previa): 222899 filas de datos (archivo: CONSORCIO MOVIL EXPRESS S.A.C._01_07_2026_1173_59_Unidades-Seleccionadas.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 60 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 222899 / 222899.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 17372 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 1202 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 40 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 489 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=306.
+
+== FIN CARGA 306 == filasCSV:222899 procesadas:222899 fueraRango:0 rucAjeno:0 rechazoTecnico:0 servicios:211 kmCalculado:6329.18 autoAprobados:0 pendientes:0 noAplica:211 (excedeTope:0/0.00km fueraVentana:211/6329.18km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- CONSORCIO MOVIL EXPRESS S.A.C._23_06_2026_1173_59_Unidades-Seleccionadas.csv --
+CSV ya parseado (validacion previa): 205297 filas de datos (archivo: CONSORCIO MOVIL EXPRESS S.A.C._23_06_2026_1173_59_Unidades-Seleccionadas.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 60 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 205297 / 205297.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 17372 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 1202 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 37 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 488 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=307.
+
+== FIN CARGA 307 == filasCSV:205297 procesadas:205297 fueraRango:0 rucAjeno:0 rechazoTecnico:0 servicios:202 kmCalculado:6109.57 autoAprobados:0 pendientes:0 noAplica:202 (excedeTope:0/0.00km fueraVentana:202/6109.57km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- CONSORCIO MOVIL EXPRESS S.A.C._25_06_2026_1173_59_Unidades-Seleccionadas.csv --
+CSV ya parseado (validacion previa): 220561 filas de datos (archivo: CONSORCIO MOVIL EXPRESS S.A.C._25_06_2026_1173_59_Unidades-Seleccionadas.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 60 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 220561 / 220561.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 17372 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 1202 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 35 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 462 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=308.
+
+== FIN CARGA 308 == filasCSV:220561 procesadas:220561 fueraRango:0 rucAjeno:0 rechazoTecnico:0 servicios:198 kmCalculado:5961.42 autoAprobados:0 pendientes:0 noAplica:198 (excedeTope:0/0.00km fueraVentana:198/5961.42km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  -- CONSORCIO MOVIL EXPRESS S.A.C._30_06_2026_1173_59_Unidades-Seleccionadas.csv --
+CSV ya parseado (validacion previa): 219284 filas de datos (archivo: CONSORCIO MOVIL EXPRESS S.A.C._30_06_2026_1173_59_Unidades-Seleccionadas.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 60 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 219284 / 219284.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 17372 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 1 combinaciones ruta+dia con desvio vigente, 1202 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 38 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 468 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=309.
+
+== FIN CARGA 309 == filasCSV:219284 procesadas:219284 fueraRango:0 rucAjeno:0 rechazoTecnico:0 servicios:216 kmCalculado:6499.75 autoAprobados:0 pendientes:0 noAplica:216 (excedeTope:0/0.00km fueraVentana:216/6499.75km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\012-20610055631
+
+=== 014-20504326617 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 019-20605514708 (20 archivo(s)) ===
+  RECHAZADO: ningun archivo de esta empresa cumple el formato minimo -- no se procesa nada.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\019-20605514708
+
+=== 022-20109842380 (21 archivo(s)) ===
+  20 de 21 archivo(s) NO cumplen el formato minimo -- se descartan (no se procesan), pero se sigue con los 1 restantes.
+  Procesando archivo(s) valido(s)...
+  -- ET Sol de Oro_13_06_2026-02_07_2026_1476_113_Unidades-Seleccionadas.csv --
+CSV ya parseado (validacion previa): 4841151 filas de datos (archivo: ET Sol de Oro_13_06_2026-02_07_2026_1476_113_Unidades-Seleccionadas.csv).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 200 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 4841151 / 4841151.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 35273 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 16 combinaciones ruta+dia con desvio vigente, 5168 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 91 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 1101 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=310.
+
+== FIN CARGA 310 == filasCSV:4841151 procesadas:4841151 fueraRango:0 rucAjeno:0 rechazoTecnico:0 servicios:3963 kmCalculado:163458.54 autoAprobados:16 pendientes:0 noAplica:3947 (excedeTope:0/0.00km fueraVentana:3947/162790.85km)
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\022-20109842380
+
+=== 025-20137007534 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 026-20379038761 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 029-20139392923 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 032-20303118251 (3 archivo(s)) ===
+  RECHAZADO: ningun archivo de esta empresa cumple el formato minimo -- no se procesa nada.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\032-20303118251
+
+=== 035-20505103441 (20 archivo(s)) ===
+  RECHAZADO: ningun archivo de esta empresa cumple el formato minimo -- no se procesa nada.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\035-20505103441
+
+=== 036-20138179363 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 038-20155274477 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 039-20164563066 (20 archivo(s)) ===
+  RECHAZADO: ningun archivo de esta empresa cumple el formato minimo -- no se procesa nada.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\039-20164563066
+
+=== 040-20492943011 (20 archivo(s)) ===
+  RECHAZADO: ningun archivo de esta empresa cumple el formato minimo -- no se procesa nada.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\040-20492943011
+
+=== 041-20503370574 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 042-20101024483 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 044-20144539975 (20 archivo(s)) ===
+  RECHAZADO: ningun archivo de esta empresa cumple el formato minimo -- no se procesa nada.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\044-20144539975
+
+=== 047-20604667616 (20 archivo(s)) ===
+  RECHAZADO: ningun archivo de esta empresa cumple el formato minimo -- no se procesa nada.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\047-20604667616
+
+=== 050-20148044989 (20 archivo(s)) ===
+  RECHAZADO: ningun archivo de esta empresa cumple el formato minimo -- no se procesa nada.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\050-20148044989
+
+=== 051-20138144578 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 052-20145380546 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 054-20167341447 (40 archivo(s)) ===
+  RECHAZADO: ningun archivo de esta empresa cumple el formato minimo -- no se procesa nada.
+  resumen.md escrito en D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS\054-20167341447
+
+=== 055-20138053939 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 056-20212971601 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 058-20107648829 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 059-20100830362 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 060-20137089166 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 061-20147972891 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 064-20174455024 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 069-20127143863 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+=== 070-20121952140 == OMITIDA (ya tiene resumen.md de una corrida anterior) ===
+
+== FIN LOTE == empresas:33 favorables:2 noFavorables:11

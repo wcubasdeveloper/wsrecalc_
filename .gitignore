@@ -1,0 +1,37 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+/TestResults/
+/packages/
+/logs/
+*.log
+appsettings.*.local.json
+.env
+
+# Configuraciones con credenciales reales (usar los *.example.json como plantilla)
+src/Presentation.WebSocket/appsettings.json
+src/Presentation.WebSocket/appsettings.Production.json
+
+# Configuracion local de Claude Code (especifica de cada maquina)
+.claude/settings.local.json
+
+# Archivos temporales de Office
+~$*
+*.tmp
+
+# Artefactos de build/despliegue (contienen appsettings reales con credenciales)
+publish_output/
+docker.zip
+
+# Logs de corridas de _recalc
+*.err
+
+# Datos crudos de entrada / dumps pesados (no son codigo fuente, superan el limite de GitHub)
+_recalcreposicion/csv_entrada/
+_recalc/EXCEL_OBSERVADO/
+recursos/rutas_puntos_planificador.csv
+_dbtool/_tmp_*
+_recalc/tmp_dia/

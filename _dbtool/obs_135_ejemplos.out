@@ -1,0 +1,15 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT sko.ID_OBSERVACION, sko.MOTIVO_OBSERVACION, v.RUC_EMPRESA,
+       (SELECT MAX(te.RAZON_SOCIAL) FROM TM_EMPRESA@DBL_ORCLATU te WHERE te.RUC=v.RUC_EMPRESA AND te.ID_ESTADO=1) OPERADOR,
+       v.C...
+==========================================================================================
+ID_OBSERVACION | MOTIVO_OBSERVACION | RUC_EMPRESA | OPERADOR | CODIGO_RUTA | SENTIDO | PLACA | FECHA_SERVICIO | KM_RUTA_SENTIDO | KM_COMERCIALES | KM_COMERCIALES_APROBADO | CANT_PUNTOS | INICIO_CSV | FIN_CSV
+------------------------------------------------------------------------------------------
+5627 | Se valida que en nuestra plataforma de GPS se tiene todas las tramas. | 20503370574 | INVERSIONES Y REPRESENTACIONES POLO S.A.C. | 1260 | V | F3J834 | 2026-06-17 | 61.46 | 51.787 | 51.787 | 1177 | 2026-06-17 14:15 | 2026-06-17 17:25
+10840 | Se valida que en nuestra plataforma de GPS se tiene todas las tramas. | 20503370574 | INVERSIONES Y REPRESENTACIONES POLO S.A.C. | 1260 | V | F3K750 | 2026-07-02 | 61.46 | 3.616 | 3.616 | 1264 | 2026-07-02 14:38 | 2026-07-02 17:37
+17181 | Se valida que en nuestra plataforma de GPS se tiene todas las tramas. | 20503370574 | INVERSIONES Y REPRESENTACIONES POLO S.A.C. | 1260 | I | F3I927 | 2026-06-23 | 61.06 | 17.736 | 17.736 | 889 | 2026-06-23 21:02 | 2026-06-23 23:15
+20023 | Se valida que en nuestra plataforma de GPS se tiene todas las tramas. | 20503370574 | INVERSIONES Y REPRESENTACIONES POLO S.A.C. | 1260 | V | F3L848 | 2026-07-02 | 61.46 | 2.331 | 2.331 | 1421 | 2026-07-02 07:29 | 2026-07-02 10:55
+26423 | bus realizo mayor km según proveedor | 20378707901 | EMP.DE TRANSPORTES Y MULTISERVICIOS IMPORTADORA Y EXPORTADORA SAN FRANCISCO DE ASIS DE LOS OLIVOS SA | 1236 | V | D6N748 | 2026-06-25 | 57.88 | 2.006 | 2.006 | 1493 | 2026-06-25 04:34 | 2026-06-25 07:53
+(5 filas)
+

@@ -1,0 +1,39 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT COUNT(*) PENDIENTES_UNIVERSO_ANALIZADO FROM SICM_KM_OBSERVACION sko
+INNER JOIN SICM_KM_SERVICIO_RECALC sksr ON SKO.ID_SERVICIO = SKSR.ID_SERVICIO
+    AND sksr.FECHA_SERVICIO <= TO_DATE('02/07/2...
+==========================================================================================
+PENDIENTES_UNIVERSO_ANALIZADO
+------------------------------------------------------------------------------------------
+323
+(1 filas)
+
+==========================================================================================
+SELECT COUNT(*) PENDIENTES_TOTAL_SIN_FILTRO_FECHA FROM SICM_KM_OBSERVACION sko
+INNER JOIN SICM_KM_SERVICIO_RECALC sksr ON SKO.ID_SERVICIO = SKSR.ID_SERVICIO
+WHERE sko.FLAG_ESTADO = 'PENDIENTE' AND sko...
+==========================================================================================
+PENDIENTES_TOTAL_SIN_FILTRO_FECHA
+------------------------------------------------------------------------------------------
+1075
+(1 filas)
+
+==========================================================================================
+SELECT COUNT(*) PENDIENTES_DESPUES_02JUL FROM SICM_KM_OBSERVACION sko
+INNER JOIN SICM_KM_SERVICIO_RECALC sksr ON SKO.ID_SERVICIO = SKSR.ID_SERVICIO
+    AND sksr.FECHA_SERVICIO > TO_DATE('02/07/2026', ...
+==========================================================================================
+PENDIENTES_DESPUES_02JUL
+------------------------------------------------------------------------------------------
+752
+(1 filas)
+
+==========================================================================================
+SELECT COUNT(*) TOTAL_OBS_PENDIENTE_SIN_NINGUN_FILTRO FROM SICM_KM_OBSERVACION WHERE FLAG_ESTADO='PENDIENTE'
+==========================================================================================
+TOTAL_OBS_PENDIENTE_SIN_NINGUN_FILTRO
+------------------------------------------------------------------------------------------
+2824
+(1 filas)
+

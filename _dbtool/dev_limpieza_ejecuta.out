@@ -1,0 +1,18 @@
+﻿Data Source: DEV (10.100.104.87/ORCLATU)
+==========================================================================================
+TRUNCATE TABLE TH_TICKET_CONSECIONARIO
+==========================================================================================
+OK (ExecuteNonQuery, filas afectadas: -1)
+
+==========================================================================================
+BEGIN
+  FOR p IN (
+    SELECT partition_name FROM user_tab_partitions
+    WHERE table_name = 'SICM_VEHICULO_TRANSMISIONES'
+    ORDER BY partition_position
+  ) LOOP
+    DECLARE
+      v_cnt NUMBER := 0;...
+==========================================================================================
+OK (ExecuteNonQuery, filas afectadas: -1)
+

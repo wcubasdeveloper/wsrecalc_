@@ -1,0 +1,20 @@
+TRUNCATE TABLE TH_TICKET_CONSECIONARIO
+;;
+BEGIN
+  FOR p IN (
+    SELECT partition_name FROM user_tab_partitions
+    WHERE table_name = 'SICM_VEHICULO_TRANSMISIONES'
+    ORDER BY partition_position
+  ) LOOP
+    DECLARE
+      v_cnt NUMBER := 0;
+    BEGIN
+      EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM SICM_VEHICULO_TRANSMISIONES PARTITION (' || p.partition_name || ') WHERE ROWNUM = 1' INTO v_cnt;
+      IF v_cnt = 0 THEN
+        EXECUTE IMMEDIATE 'ALTER TABLE SICM_VEHICULO_TRANSMISIONES DROP PARTITION ' || p.partition_name || ' UPDATE INDEXES';
+      END IF;
+    EXCEPTION WHEN OTHERS THEN
+      NULL;
+    END;
+  END LOOP;
+END;

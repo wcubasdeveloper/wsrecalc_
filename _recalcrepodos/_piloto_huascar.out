@@ -1,0 +1,15 @@
+== RECALC-REPODOS env=PROD (172.18.0.156/ORCL) modo=lote ==
+Conectado (solo lectura de padron/geometria/periodo1 + escritura SOLO en SICM_REPO2_*).
+Empresas a procesar: 1 (carpeta base: D:\SUBSIDIO_DU006\RPTAS_CARTAS_PERIODO 1_APROBADOS).
+
+=== 070-20121952140 (3 archivo(s)) ===
+  Formato minimo OK en todos los archivos. Procesando...
+  -- huascar-1058.csv --
+CSV leido: 4086974 filas de datos (archivo: huascar-1058.csv, hash=bb87a42a3cb5...).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 284 combinaciones RUC+placa+ruta.
+Filas validas para calculo: 2498375 / 4086974.
+Geometria cargada (solo lectura, misma fuente que _recalc): 1 rutas, 21216 puntos.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+Tope de KM/dia cargado (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1, periodo 2026-06-03..2026-07-02): 26 placas.
+KM oficial + ventana horaria cargados (solo lectura, SICM_KM_SERVICIO_PRIMERO NRO_COPIA=1): 138 combinaciones placa+dia con KM > 0.
+SICM_REPO2_CARGA creada: ID_CARGA=4.

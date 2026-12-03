@@ -1,0 +1,12 @@
+== RECALC-REPODOS env=DEV (10.100.104.87/ORCLATU) modo=cargar ==
+Conectado (solo lectura de padron/geometria/periodo1 + escritura SOLO en SICM_REPO2_*).
+CSV leido: 4086974 filas de datos (archivo: huascar-1058.csv, hash=bb87a42a3cb5...).
+Padron cargado (solo lectura, mismo criterio que WebSocket): 287 combinaciones RUC+placa+ruta.
+Programacion verificada (solo lectura, PLACAS_OPERATIVAS ESTADO=1): 0 combinaciones placa+dia programadas.
+Filas validas para calculo: 0 / 4086974.
+Desvios autorizados (solo lectura, buffer 500m): 0 combinaciones ruta+dia con desvio vigente, 0 puntos.
+SICM_REPO2_CARGA creada: ID_CARGA=1.
+
+== FIN CARGA 1 == filasCSV:4086974 procesadas:0 fueraRango:1588599 rucAjeno:0 sinProgramacion:2498375 rechazoTecnico:2498375 servicios:0 kmCalculado:0.00
+  AVISO: 2498375 filas sin programacion (PLACAS_OPERATIVAS) para su placa+fecha -- marcadas en SICM_REPO2_TRAZA.OBS_NO_GUARDADO, NO procesadas.
+SICM_REPO2_CARGA actualizada: ESTADO=EN_REVISION.

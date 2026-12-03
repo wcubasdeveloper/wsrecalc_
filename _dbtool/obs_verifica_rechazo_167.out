@@ -1,0 +1,32 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT ID_MOTIVO_RECHAZO, AREA_RESPONSABLE, FLAG_ESTADO, COUNT(*)
+FROM SICM_KM_OBSERVACION
+WHERE ID_OBSERVACION IN (30254,10585,19821)
+GROUP BY ID_MOTIVO_RECHAZO, AREA_RESPONSABLE, FLAG_ESTADO
+==========================================================================================
+ID_MOTIVO_RECHAZO | AREA_RESPONSABLE | FLAG_ESTADO | COUNT(*)
+------------------------------------------------------------------------------------------
+3 | DIR | PENDIENTE | 3
+(1 filas)
+
+==========================================================================================
+SELECT COUNT(*) TOTAL_RECHAZADAS_ESTA_TANDA FROM SICM_KM_OBSERVACION
+WHERE ID_MOTIVO_RECHAZO = 3 AND AREA_RESPONSABLE = 'DIR'
+  AND COMENTARIO_RESOLUCION_DO LIKE '%no queda margen real que demostrar%'
+==========================================================================================
+TOTAL_RECHAZADAS_ESTA_TANDA
+------------------------------------------------------------------------------------------
+167
+(1 filas)
+
+==========================================================================================
+SELECT COUNT(*) PENDIENTES_UNIVERSO_ANALIZADO FROM SICM_KM_OBSERVACION sko
+INNER JOIN SICM_KM_SERVICIO_RECALC sksr ON SKO.ID_SERVICIO = SKSR.ID_SERVICIO
+    AND sksr.FECHA_SERVICIO <= TO_DATE('02/07/2...
+==========================================================================================
+PENDIENTES_UNIVERSO_ANALIZADO
+------------------------------------------------------------------------------------------
+116
+(1 filas)
+

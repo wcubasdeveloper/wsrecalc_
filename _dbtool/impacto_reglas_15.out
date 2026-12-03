@@ -1,0 +1,12 @@
+Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+WITH t AS (
+  SELECT t.KM_TRAMO, t.CONTABILIZADO, t.MOTIVO_DESCARTE, t.DENTRO_BUFFER, t.TRAMAS_AGRUPADAS,
+         (CAST(t.FECHA_HORA AS DATE)
+          - CAST(LAG(t.FECHA_HORA) OVER (PARTITION BY t.I...
+==========================================================================================
+KM_ACTUAL | FILAS_CONTAB | KM_QUITA_VEL | FILAS_QUITA_VEL | POSTEOS_CS_RECUP | FILAS_CS_RECUP | POSTEOS_CS_TOTAL
+------------------------------------------------------------------------------------------
+932678 | 16745389 | 12268 | 22563 | 137523 | 135147 | 150546
+(1 filas)
+

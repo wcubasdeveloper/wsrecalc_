@@ -1,0 +1,30 @@
+﻿Data Source: PROD (172.18.0.156/ORCL)
+==========================================================================================
+SELECT NVL(t.MOTIVO_DESCARTE,'(CONTABILIZADO)') MOTIVO, COUNT(*) FILAS,
+       SUM(t.TRAMAS_AGRUPADAS) POSTEOS, ROUND(SUM(t.KM_TRAMO),0) KM
+FROM SICM_KM_TRAZA_RECALC t
+WHERE t.FECHA_HORA >= DATE '2026...
+==========================================================================================
+MOTIVO | FILAS | POSTEOS | KM
+------------------------------------------------------------------------------------------
+(CONTABILIZADO) | 468591163 | 517432587 | 25548716
+VELOCIDAD_CERO | 35065687 | 134418124 | 0
+FUERA_BUFFER | 8165517 | 17889878 | 0
+INICIO_VIAJE | 1019765 | 2201748 | 0
+INICIO_FUERA_BUFFER | 238981 | 1179313 | 0
+DELAY_REGISTRO | 597242 | 770912 | 0
+SALTO_DISTANCIA | 392878 | 415986 | 0
+REENTRADA | 282050 | 329142 | 0
+(8 filas)
+
+==========================================================================================
+SELECT ROUND(SUM(s.TRAMAS_TOTAL)) TRAMAS_TOTAL,
+       ROUND(SUM(s.TRAMAS_EN_RUTA)) TRAMAS_EN_RUTA,
+       ROUND(SUM(s.TRAMAS_FUERA_RUTA)) TRAMAS_FUERA_RUTA,
+       ROUND(SUM(s.TRAMAS_DESCARTADAS)) TR...
+==========================================================================================
+TRAMAS_TOTAL | TRAMAS_EN_RUTA | TRAMAS_FUERA_RUTA | TRAMAS_DESCARTADAS | PROM_PCT_EN_RUTA
+------------------------------------------------------------------------------------------
+514534443 | 506103927 | 8430516 | 45782302 | 82.96
+(1 filas)
+
